@@ -41,9 +41,12 @@
   assign accent = s.color_accent | default: '#25D366'
   assign ink = s.color_text | default: '#12161a'
   assign card_bg = s.color_card_bg | default: '#f4f2ef'
-  assign show_schema = true
-  if s.show_schema == false
-    assign show_schema = false
+  # Désactivé par défaut : l'entité Organization (avec contactPoint) est déjà
+  # émise une seule fois pour tout le site depuis sections/header.liquid.
+  # Deux nœuds Organization sur la même page se contredisent.
+  assign show_schema = false
+  if s.show_schema == true
+    assign show_schema = true
   endif
 
   # Seul le message est encodé : encoder l'URL entière casserait le « https:// ».
@@ -274,8 +277,14 @@
       "id": "heading_tag",
       "label": "Niveau de titre",
       "options": [
-        { "value": "h1", "label": "h1" },
-        { "value": "h2", "label": "h2" }
+        {
+          "value": "h1",
+          "label": "h1"
+        },
+        {
+          "value": "h2",
+          "label": "h2"
+        }
       ],
       "default": "h2"
     },
@@ -367,8 +376,8 @@
       "type": "checkbox",
       "id": "show_schema",
       "label": "Ajouter le balisage ContactPoint (schema.org)",
-      "info": "Aide Google à associer le numéro et l’e-mail à la boutique.",
-      "default": true
+      "info": "Désactivé : le balisage Organization est déjà émis par l’en-tête du thème pour tout le site.",
+      "default": false
     },
     {
       "type": "header",

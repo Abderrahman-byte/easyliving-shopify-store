@@ -267,15 +267,59 @@
   {% endif %}
 {% endcapture %}
 
+{%- comment -%}
+  Balisage Organization : une seule entité pour tout le site.
+  « url » doit toujours pointer vers la racine du domaine — y ajouter page.url
+  déclarait par erreur /pages/contact comme URL de la boutique.
+  « sameAs » et « contactPoint » aident Google et les moteurs de réponse IA à
+  identifier la boutique. Réglages : Thème > SEO & réseaux.
+{%- endcomment -%}
+{%- liquid
+  assign social_profiles = ''
+  if settings.seo_facebook != blank
+    assign social_profiles = social_profiles | append: settings.seo_facebook | append: ','
+  endif
+  if settings.seo_instagram != blank
+    assign social_profiles = social_profiles | append: settings.seo_instagram | append: ','
+  endif
+  if settings.seo_tiktok != blank
+    assign social_profiles = social_profiles | append: settings.seo_tiktok | append: ','
+  endif
+  assign social_profiles = social_profiles | split: ','
+-%}
 <script type="application/ld+json">
   {
-    "@context": "http://schema.org",
+    "@context": "https://schema.org",
     "@type": "Organization",
     "name": {{ shop.name | json }},
+    "url": {{ request.origin | json }},
     {% if settings.logo %}
       "logo": {{ settings.logo | image_url: width: 500 | prepend: "https:" | json }},
     {% endif %}
-    "url": {{ request.origin | append: page.url | json }}
+    {% if settings.seo_description != blank %}
+      "description": {{ settings.seo_description | strip_newlines | json }},
+    {% endif %}
+    {% if social_profiles.size > 0 %}
+      "sameAs": [
+        {% for profile in social_profiles %}
+          {{ profile | json }}{% unless forloop.last %},{% endunless %}
+        {% endfor %}
+      ],
+    {% endif %}
+    "contactPoint": [
+      {
+        "@type": "ContactPoint",
+        "contactType": "customer service",
+        {% if settings.seo_whatsapp != blank %}
+          "telephone": {{ settings.seo_whatsapp | strip | replace: ' ', '' | json }},
+        {% endif %}
+        {% if settings.seo_email != blank %}
+          "email": {{ settings.seo_email | strip | json }},
+        {% endif %}
+        "areaServed": "MA",
+        "availableLanguage": ["fr", "ar"]
+      }
+    ]
   }
 </script>
 
@@ -312,9 +356,11 @@
   <div
     class="header__underlay header__underlay-open"
   ></div>
-  {%- if request.page_type == 'index' -%}
-    <h1 class="visually-hidden">{{ shop.name }}</h1>
-  {%- endif -%}
+  {%- comment -%}
+    Le <h1> de la page d'accueil est porté par la section « Hero Shokz »
+    (titre visible et descriptif). Un h1 masqué avec le seul nom de la boutique
+    créait un doublon et gaspillait le principal signal de titre de la page.
+  {%- endcomment -%}
   {% for row in rows %}
     {% liquid
       assign scheme = 'color_scheme_' | append: row
