@@ -1,0 +1,738 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Section : hero-3 (Shokz Morocco)
+  ---------------------------------------------------------------------------
+  Bandeau « bureau / quotidien » : panneau clair (titre, accroche, deux
+  produits) + photo avec trois arguments superposés.
+
+  Tout le texte est du HTML réel (indexable par Google et lu par les lecteurs
+  d'écran). La photo ne doit contenir AUCUN texte.
+
+  Mise en page :
+    - Bureau  : panneau clair à gauche, photo à droite, arguments alignés
+                sur le bord droit de la photo (texte foncé, sans fond).
+    - Mobile  : panneau clair en haut, photo en dessous, arguments dans un
+                bandeau sombre translucide posé sur le haut de la photo.
+
+  Installation :
+    1. Copier ce fichier dans  themes/<votre-theme>/sections/hero-3.liquid
+    2. Personnaliser > Ajouter une section > "Hero Shokz — bureau"
+    3. Charger la photo bureau + la photo mobile (photo seule, sans texte)
+
+  Note : le <h1> de la page d'accueil appartient au hero principal. Cette
+  section utilise donc un <h2> par défaut.
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign heading_tag = s.heading_tag | default: 'h2'
+
+  # Le titre accepte des *astérisques* pour colorer un mot : « Boostez *votre* journée. »
+  assign heading_parts = s.heading | escape | split: '*'
+
+  assign panel_alpha = s.features_panel_opacity | divided_by: 100.0
+  assign panel_bg = s.color_features_panel | color_modify: 'alpha', panel_alpha
+-%}
+
+<style>
+  #shokz-hero3-{{ uid }} {
+    --sh3-bg: {{ s.color_content_bg }};
+    --sh3-text: {{ s.color_content_text }};
+    --sh3-accent: {{ s.color_accent }};
+    --sh3-feat: {{ s.color_features_text }};
+    --sh3-pad: clamp(1.25rem, 3.5vw, 3.5rem);
+
+    position: relative;
+    overflow: hidden;
+    background: var(--sh3-bg);
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    min-height: {{ s.min_height_desktop }}px;
+  }
+
+  /* ---- Panneau clair ---- */
+  #shokz-hero3-{{ uid }} .sh3__content {
+    background: var(--sh3-bg);
+    color: var(--sh3-text);
+    padding: clamp(1.25rem, 3vw, 2.75rem) var(--sh3-pad);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: clamp(0.7rem, 1.6vw, 1.25rem);
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__heading {
+    margin: 0;
+    font-family: var(--font-heading--family, var(--font-body--family, inherit));
+    font-weight: 800;
+    /* 1.1 : laisse passer les accents des capitales (É, À). */
+    line-height: 1.1;
+    letter-spacing: -0.018em;
+    font-size: clamp(1.5rem, 2.9vw, 2.75rem);
+    text-wrap: balance;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__accent { color: var(--sh3-accent); }
+
+  #shokz-hero3-{{ uid }} .sh3__sub {
+    margin: 0;
+    max-width: 30rem;
+    font-size: clamp(0.85rem, 1.05vw, 1.05rem);
+    line-height: 1.45;
+    text-wrap: pretty;
+    opacity: 0.9;
+  }
+
+  /* ---- Produits ---- */
+  #shokz-hero3-{{ uid }} .sh3__products {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: clamp(0.5rem, 1.5vw, 1.25rem);
+    width: 100%;
+    max-width: 32rem;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__product + .sh3__product {
+    border-inline-start: 1px solid rgb(from var(--sh3-text) r g b / 0.18);
+    padding-inline-start: clamp(0.5rem, 1.5vw, 1.25rem);
+  }
+
+  @supports not (color: rgb(from #fff r g b / 50%)) {
+    #shokz-hero3-{{ uid }} .sh3__product + .sh3__product {
+      border-inline-start: 1px solid rgba(0, 0, 0, 0.18);
+    }
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__product a {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.3rem;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 10px;
+    padding: 0.4rem;
+    margin: -0.4rem;
+    transition: transform 0.18s ease;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__product a:hover { transform: translateY(-2px); }
+
+  #shokz-hero3-{{ uid }} .sh3__product a:focus-visible {
+    outline: 2px solid var(--sh3-text);
+    outline-offset: 3px;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__product img {
+    width: min(100%, 168px);
+    height: auto;
+    display: block;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__product-name {
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    font-size: clamp(0.78rem, 0.95vw, 0.95rem);
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__product-tagline {
+    font-size: clamp(0.7rem, 0.85vw, 0.85rem);
+    line-height: 1.3;
+    opacity: 0.78;
+  }
+
+  /* ---- CTA optionnel ---- */
+  #shokz-hero3-{{ uid }} .sh3__cta {
+    display: inline-block;
+    background: var(--sh3-text);
+    color: var(--sh3-bg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 1vw, 0.98rem);
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__cta:hover { opacity: 0.88; }
+
+  #shokz-hero3-{{ uid }} .sh3__cta:focus-visible {
+    outline: 2px solid var(--sh3-text);
+    outline-offset: 3px;
+  }
+
+  /* ---- Photo + arguments ---- */
+  #shokz-hero3-{{ uid }} .sh3__media {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding: clamp(1rem, 2.5vw, 2rem);
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__media img.sh3__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: {{ s.focal_desktop }};
+    z-index: -1;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: clamp(0.6rem, 1.6vw, 1.15rem);
+    max-width: 17rem;
+    color: var(--sh3-feat);
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__feature {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__feature svg {
+    flex: 0 0 auto;
+    width: 28px;
+    height: 28px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__feature-title {
+    display: block;
+    font-weight: 700;
+    line-height: 1.25;
+    font-size: clamp(0.78rem, 0.95vw, 0.95rem);
+  }
+
+  #shokz-hero3-{{ uid }} .sh3__feature-text {
+    display: block;
+    font-size: clamp(0.72rem, 0.88vw, 0.88rem);
+    line-height: 1.3;
+    opacity: 0.88;
+  }
+
+  /* ---- Mobile : panneau clair au-dessus, photo en dessous ---- */
+  @media screen and (max-width: 749px) {
+    #shokz-hero3-{{ uid }} .sh3__grid {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    #shokz-hero3-{{ uid }} .sh3__content {
+      padding: clamp(1.5rem, 6vw, 2.25rem) clamp(1.25rem, 5vw, 2rem);
+    }
+
+    #shokz-hero3-{{ uid }} .sh3__products { max-width: none; }
+    #shokz-hero3-{{ uid }} .sh3__product img { width: min(100%, 140px); }
+
+    #shokz-hero3-{{ uid }} .sh3__cta { width: 100%; text-align: center; }
+
+    #shokz-hero3-{{ uid }} .sh3__media {
+      min-height: {{ s.min_height_mobile }}px;
+      align-items: flex-start;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    #shokz-hero3-{{ uid }} .sh3__media img.sh3__bg { object-position: {{ s.focal_mobile }}; }
+
+    /* Bandeau sombre translucide : le texte passe en blanc sur la photo. */
+    #shokz-hero3-{{ uid }} .sh3__features {
+      max-width: none;
+      width: 100%;
+      color: {{ s.color_features_text_mobile }};
+      background: {{ panel_bg }};
+      padding: clamp(1rem, 4vw, 1.5rem) clamp(1.25rem, 5vw, 2rem);
+      gap: 0;
+    }
+
+    #shokz-hero3-{{ uid }} .sh3__feature { padding-block: 0.7rem; }
+
+    #shokz-hero3-{{ uid }} .sh3__feature + .sh3__feature {
+      border-block-start: 1px solid rgba(255, 255, 255, 0.22);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shokz-hero3-{{ uid }} .sh3__product a { transition: none; }
+    #shokz-hero3-{{ uid }} .sh3__product a:hover { transform: none; }
+  }
+</style>
+
+<section
+  id="shokz-hero3-{{ uid }}"
+  class="shokz-hero3"
+  aria-labelledby="shokz-hero3-title-{{ uid }}"
+>
+  <div class="sh3__grid">
+    <div class="sh3__content">
+      <{{ heading_tag }} class="sh3__heading" id="shokz-hero3-title-{{ uid }}">
+        {%- for part in heading_parts -%}
+          {%- assign is_accent = forloop.index0 | modulo: 2 -%}
+          {%- if is_accent == 1 -%}
+            <span class="sh3__accent">{{ part | newline_to_br }}</span>
+          {%- else -%}
+            {{- part | newline_to_br -}}
+          {%- endif -%}
+        {%- endfor -%}
+      </{{ heading_tag }}>
+
+      {%- if s.subheading != blank -%}
+        <p class="sh3__sub">{{ s.subheading | escape | newline_to_br }}</p>
+      {%- endif -%}
+
+      {%- comment -%}
+        Cartes produit : chaque carte est un vrai lien (crawlable + cliquable).
+      {%- endcomment -%}
+      <ul class="sh3__products">
+        {%- for i in (1..2) -%}
+          {%- liquid
+            case i
+              when 1
+                assign prod = s.product_1
+                assign label = s.product_1_label
+                assign tagline = s.product_1_tagline
+                assign pimg = s.product_1_image
+                assign palt = s.product_1_image_alt
+              when 2
+                assign prod = s.product_2
+                assign label = s.product_2_label
+                assign tagline = s.product_2_tagline
+                assign pimg = s.product_2_image
+                assign palt = s.product_2_image_alt
+            endcase
+
+            if label == blank and prod != blank
+              assign label = prod.title
+            endif
+            if pimg == blank and prod != blank
+              assign pimg = prod.featured_image
+            endif
+            if palt == blank
+              assign palt = pimg.alt
+            endif
+            if palt == blank
+              assign palt = label
+            endif
+          -%}
+
+          {%- if prod != blank -%}
+            <li class="sh3__product">
+              <a href="{{ prod.url }}">
+                {%- if pimg != blank -%}
+                  <img
+                    src="{{ pimg | image_url: width: 340 }}"
+                    srcset="
+                      {{ pimg | image_url: width: 170 }} 170w,
+                      {{ pimg | image_url: width: 340 }} 340w
+                    "
+                    sizes="(max-width: 749px) 140px, 168px"
+                    width="{{ pimg.width }}"
+                    height="{{ pimg.height }}"
+                    alt="{{ palt | escape }}"
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {%- endif -%}
+                <span class="sh3__product-name">{{ label | escape }}</span>
+                {%- if tagline != blank -%}
+                  <span class="sh3__product-tagline">{{ tagline | escape }}</span>
+                {%- endif -%}
+              </a>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+
+      {%- if s.cta_label != blank and s.cta_url != blank -%}
+        <a class="sh3__cta" href="{{ s.cta_url }}">{{ s.cta_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    <div class="sh3__media">
+      {%- if s.image_desktop != blank -%}
+        {%- liquid
+          assign img_m = s.image_mobile
+          if img_m == blank
+            assign img_m = s.image_desktop
+          endif
+        -%}
+        <picture>
+          <source
+            media="(max-width: 749px)"
+            srcset="
+              {{ img_m | image_url: width: 600 }} 600w,
+              {{ img_m | image_url: width: 900 }} 900w,
+              {{ img_m | image_url: width: 1200 }} 1200w
+            "
+            sizes="100vw"
+          >
+          <img
+            class="sh3__bg"
+            src="{{ s.image_desktop | image_url: width: 1200 }}"
+            srcset="
+              {{ s.image_desktop | image_url: width: 800 }} 800w,
+              {{ s.image_desktop | image_url: width: 1200 }} 1200w,
+              {{ s.image_desktop | image_url: width: 1600 }} 1600w
+            "
+            sizes="(max-width: 749px) 100vw, 55vw"
+            width="{{ s.image_desktop.width }}"
+            height="{{ s.image_desktop.height }}"
+            alt="{{ s.image_alt | escape }}"
+            loading="lazy"
+            decoding="async"
+          >
+        </picture>
+      {%- endif -%}
+
+      <ul class="sh3__features">
+        {%- if s.feature_1_title != blank -%}
+          <li class="sh3__feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="2.1"/>
+              <path d="M8.4 8.4a5.1 5.1 0 0 0 0 7.2M15.6 15.6a5.1 5.1 0 0 0 0-7.2"/>
+              <path d="M5.6 5.6a9 9 0 0 0 0 12.8M18.4 18.4a9 9 0 0 0 0-12.8"/>
+            </svg>
+            <span>
+              <span class="sh3__feature-title">{{ s.feature_1_title | escape }}</span>
+              {%- if s.feature_1_text != blank -%}
+                <span class="sh3__feature-text">{{ s.feature_1_text | escape }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endif -%}
+
+        {%- if s.feature_2_title != blank -%}
+          <li class="sh3__feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M4.4 15.4v-3a7.6 7.6 0 0 1 15.2 0v3"/>
+              <rect x="2.6" y="13.6" width="4.2" height="6.2" rx="1.6"/>
+              <rect x="17.2" y="13.6" width="4.2" height="6.2" rx="1.6"/>
+            </svg>
+            <span>
+              <span class="sh3__feature-title">{{ s.feature_2_title | escape }}</span>
+              {%- if s.feature_2_text != blank -%}
+                <span class="sh3__feature-text">{{ s.feature_2_text | escape }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endif -%}
+
+        {%- if s.feature_3_title != blank -%}
+          <li class="sh3__feature">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <path d="M12 3.4c3.1 3.7 5 6.2 5 8.7a5 5 0 0 1-10 0c0-2.5 1.9-5 5-8.7Z"/>
+            </svg>
+            <span>
+              <span class="sh3__feature-title">{{ s.feature_3_title | escape }}</span>
+              {%- if s.feature_3_text != blank -%}
+                <span class="sh3__feature-text">{{ s.feature_3_text | escape }}</span>
+              {%- endif -%}
+            </span>
+          </li>
+        {%- endif -%}
+      </ul>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Shokz — bureau",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Chargez une photo SANS texte incrusté : tout le texte est géré ci-dessous en HTML pour rester indexable par Google."
+    },
+    {
+      "type": "header",
+      "content": "Titre et accroche"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Niveau de titre",
+      "info": "Laissez h2 si le hero principal porte déjà le h1 de la page.",
+      "options": [
+        { "value": "h2", "label": "h2" },
+        { "value": "h3", "label": "h3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Titre",
+      "info": "Entourez un mot d’astérisques pour le colorer : Boostez *votre* journée. Un retour à la ligne dans le champ = un retour à la ligne à l’écran.",
+      "default": "Libérez vos oreilles.\nBoostez *votre* journée."
+    },
+    {
+      "type": "textarea",
+      "id": "subheading",
+      "label": "Accroche",
+      "default": "La technologie Shokz s’adapte à votre rythme,\ndu bureau à vos entraînements."
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Bouton — libellé (optionnel)"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Bouton — lien (optionnel)"
+    },
+    {
+      "type": "header",
+      "content": "Produits mis en avant"
+    },
+    {
+      "type": "paragraph",
+      "content": "Le produit sélectionné détermine le lien de la carte. L’image ci-dessous s’affiche à la place de l’image principale du produit ; laissez-la vide pour utiliser cette dernière."
+    },
+    {
+      "type": "product",
+      "id": "product_1",
+      "label": "Produit 1"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_1_image",
+      "label": "Image affichée — produit 1"
+    },
+    {
+      "type": "text",
+      "id": "product_1_image_alt",
+      "label": "Texte alternatif — image produit 1",
+      "default": "Casque à conduction osseuse Shokz OpenRun Pro 2 noir"
+    },
+    {
+      "type": "text",
+      "id": "product_1_label",
+      "label": "Nom affiché — produit 1",
+      "info": "Laisser vide pour utiliser le titre complet du produit.",
+      "default": "OpenRun Pro 2"
+    },
+    {
+      "type": "text",
+      "id": "product_1_tagline",
+      "label": "Accroche — produit 1",
+      "default": "Pour le quotidien"
+    },
+    {
+      "type": "product",
+      "id": "product_2",
+      "label": "Produit 2"
+    },
+    {
+      "type": "image_picker",
+      "id": "product_2_image",
+      "label": "Image affichée — produit 2"
+    },
+    {
+      "type": "text",
+      "id": "product_2_image_alt",
+      "label": "Texte alternatif — image produit 2",
+      "default": "Casque de natation à conduction osseuse Shokz OpenSwim Pro rouge"
+    },
+    {
+      "type": "text",
+      "id": "product_2_label",
+      "label": "Nom affiché — produit 2",
+      "default": "OpenSwim Pro"
+    },
+    {
+      "type": "text",
+      "id": "product_2_tagline",
+      "label": "Accroche — produit 2",
+      "default": "Pour l’eau et plus encore"
+    },
+    {
+      "type": "header",
+      "content": "Photo"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_desktop",
+      "label": "Photo bureau"
+    },
+    {
+      "type": "image_picker",
+      "id": "image_mobile",
+      "label": "Photo mobile",
+      "info": "Laisser vide pour réutiliser la photo bureau."
+    },
+    {
+      "type": "text",
+      "id": "image_alt",
+      "label": "Texte alternatif de la photo",
+      "default": "Homme au bureau portant un casque à conduction osseuse Shokz devant son ordinateur"
+    },
+    {
+      "type": "select",
+      "id": "focal_desktop",
+      "label": "Cadrage bureau",
+      "options": [
+        { "value": "left center", "label": "Gauche" },
+        { "value": "center center", "label": "Centre" },
+        { "value": "right center", "label": "Droite" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "select",
+      "id": "focal_mobile",
+      "label": "Cadrage mobile",
+      "options": [
+        { "value": "center top", "label": "Haut" },
+        { "value": "center center", "label": "Centre" },
+        { "value": "right center", "label": "Droite" }
+      ],
+      "default": "center center"
+    },
+    {
+      "type": "header",
+      "content": "Arguments (sur la photo)"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_title",
+      "label": "Argument 1 — titre",
+      "default": "Restez connecté"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_text",
+      "label": "Argument 1 — description",
+      "default": "à votre environnement"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_title",
+      "label": "Argument 2 — titre",
+      "default": "Confort toute la journée"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_text",
+      "label": "Argument 2 — description",
+      "default": "sans bouchons"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_title",
+      "label": "Argument 3 — titre",
+      "default": "Résistant à la sueur"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_text",
+      "label": "Argument 3 — description",
+      "default": "et à l’eau"
+    },
+    {
+      "type": "header",
+      "content": "Mise en page"
+    },
+    {
+      "type": "range",
+      "id": "min_height_desktop",
+      "label": "Hauteur minimale — bureau",
+      "min": 220,
+      "max": 520,
+      "step": 10,
+      "unit": "px",
+      "default": 320
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "label": "Hauteur de la photo — mobile",
+      "min": 260,
+      "max": 620,
+      "step": 10,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "header",
+      "content": "Couleurs"
+    },
+    {
+      "type": "color",
+      "id": "color_content_bg",
+      "label": "Fond du panneau clair",
+      "default": "#f0eeea"
+    },
+    {
+      "type": "color",
+      "id": "color_content_text",
+      "label": "Texte du panneau clair",
+      "default": "#12161a"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Mot mis en couleur",
+      "default": "#f4610f"
+    },
+    {
+      "type": "color",
+      "id": "color_features_text",
+      "label": "Arguments — texte (bureau)",
+      "default": "#12161a"
+    },
+    {
+      "type": "color",
+      "id": "color_features_text_mobile",
+      "label": "Arguments — texte (mobile)",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_features_panel",
+      "label": "Arguments — fond du bandeau (mobile)",
+      "default": "#000000"
+    },
+    {
+      "type": "range",
+      "id": "features_panel_opacity",
+      "label": "Arguments — opacité du bandeau (mobile)",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 55
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Shokz — bureau"
+    }
+  ]
+}
+{% endschema %}

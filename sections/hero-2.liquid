@@ -1,0 +1,728 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Section : hero-2 (Shokz Morocco)
+  ---------------------------------------------------------------------------
+  Bandeau à trois panneaux : produit gauche / message central / produit droit.
+  Tout le texte est du HTML réel (indexable par Google et lu par les lecteurs
+  d'écran). Les images de fond ne doivent contenir AUCUN texte.
+
+  Chaque panneau produit est entièrement cliquable et pointe vers la fiche
+  produit sélectionnée.
+
+  Installation :
+    1. Copier ce fichier dans  themes/<votre-theme>/sections/hero-2.liquid
+    2. Personnaliser > Ajouter une section > "Hero Shokz — 3 panneaux"
+    3. Charger, pour chaque panneau, la photo bureau + la photo mobile
+
+  Note : le <h1> de la page d'accueil appartient au hero principal. Cette
+  section utilise donc un <h2> par défaut.
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign heading_tag = s.heading_tag | default: 'h2'
+
+  assign scrim_alpha = s.scrim_opacity | divided_by: 100.0
+  assign scrim_soft = scrim_alpha | times: 0.45
+  assign scrim_dark = '#000000' | color_modify: 'alpha', scrim_alpha
+  assign scrim_mid = '#000000' | color_modify: 'alpha', scrim_soft
+  assign scrim_zero = '#000000' | color_modify: 'alpha', 0
+-%}
+
+<style>
+  #shokz-hero2-{{ uid }} {
+    --sh2-bg: {{ s.color_panel_bg }};
+    --sh2-text: {{ s.color_panel_text }};
+    --sh2-accent: {{ s.color_accent }};
+    --sh2-media-text: {{ s.color_media_text }};
+    --sh2-slant: {{ s.slant }}%;
+    --sh2-slant-y: {{ s.slant_mobile }}px;
+    --sh2-pad: clamp(1rem, 2.5vw, 2.5rem);
+
+    position: relative;
+    overflow: hidden;
+    background: var(--sh2-bg);
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__grid {
+    display: grid;
+    grid-template-columns: 1fr minmax(0, 1.25fr) 1fr;
+    align-items: stretch;
+    min-height: {{ s.min_height_desktop }}px;
+  }
+
+  /* ---- Panneaux média ---- */
+  #shokz-hero2-{{ uid }} .sh2__media {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    padding: var(--sh2-pad);
+    color: var(--sh2-media-text);
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__media img.sh2__bg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: -2;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__media::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      to top,
+      {{ scrim_dark }} 0%,
+      {{ scrim_mid }} 55%,
+      {{ scrim_zero }} 100%
+    );
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__media--left { justify-content: flex-start; align-items: flex-end; }
+  #shokz-hero2-{{ uid }} .sh2__media--right { justify-content: flex-end; align-items: flex-end; }
+  #shokz-hero2-{{ uid }} .sh2__media--left .sh2__media-inner { text-align: left; }
+  #shokz-hero2-{{ uid }} .sh2__media--right .sh2__media-inner { text-align: right; }
+
+  #shokz-hero2-{{ uid }} .sh2__media-inner {
+    position: relative;
+    z-index: 1;
+    max-width: 22rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__media-title {
+    margin: 0;
+    font-family: var(--font-heading--family, var(--font-body--family, inherit));
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+    font-size: clamp(0.95rem, 1.35vw, 1.35rem);
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__media-tagline {
+    margin: 0;
+    font-size: clamp(0.78rem, 0.95vw, 0.95rem);
+    line-height: 1.4;
+    opacity: 0.92;
+  }
+
+  /* Lien étendu : tout le panneau devient cliquable sans imbriquer le logo. */
+  #shokz-hero2-{{ uid }} .sh2__media-link {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__media-link::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__media-link:focus-visible::after {
+    outline: 3px solid var(--sh2-media-text);
+    outline-offset: -6px;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__media:hover img.sh2__bg {
+    transform: scale(1.03);
+  }
+
+  #shokz-hero2-{{ uid }} img.sh2__bg { transition: transform 0.4s ease; }
+
+  /* Logo : présent uniquement sur mobile dans la maquette. */
+  #shokz-hero2-{{ uid }} .sh2__logo {
+    position: absolute;
+    inset-block-start: var(--sh2-pad);
+    inset-inline-start: var(--sh2-pad);
+    z-index: 1;
+    display: none;
+    width: clamp(96px, 24vw, 132px);
+    height: auto;
+  }
+
+  /* ---- Panneau central ---- */
+  #shokz-hero2-{{ uid }} .sh2__content {
+    position: relative;
+    z-index: 3;
+    background: var(--sh2-bg);
+    color: var(--sh2-text);
+    margin-inline: calc(var(--sh2-slant) * -1);
+    padding: clamp(1.25rem, 3vw, 2.75rem) clamp(1.5rem, 4vw, 3.5rem);
+    clip-path: polygon(
+      var(--sh2-slant) 0,
+      calc(100% - var(--sh2-slant)) 0,
+      100% 100%,
+      0 100%
+    );
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: clamp(0.9rem, 2vw, 1.6rem);
+    text-align: center;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__heading {
+    margin: 0;
+    font-family: var(--font-heading--family, var(--font-body--family, inherit));
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    font-size: clamp(1.35rem, 2.6vw, 2.5rem);
+    text-wrap: balance;
+  }
+
+  /* ---- Arguments ---- */
+  #shokz-hero2-{{ uid }} .sh2__features {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(0.75rem, 2vw, 2rem);
+    width: 100%;
+    max-width: 42rem;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__feature {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding-inline: clamp(0.4rem, 1vw, 1rem);
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__feature + .sh2__feature {
+    border-inline-start: 1px solid rgb(from var(--sh2-text) r g b / 0.22);
+  }
+
+  @supports not (color: rgb(from #fff r g b / 50%)) {
+    #shokz-hero2-{{ uid }} .sh2__feature + .sh2__feature {
+      border-inline-start: 1px solid rgba(255, 255, 255, 0.22);
+    }
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__feature svg {
+    width: 30px;
+    height: 30px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__feature svg .sh2-accent {
+    stroke: var(--sh2-accent);
+    fill: var(--sh2-accent);
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__feature-title {
+    font-weight: 700;
+    line-height: 1.25;
+    font-size: clamp(0.8rem, 1vw, 0.98rem);
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__feature-text {
+    font-size: clamp(0.72rem, 0.85vw, 0.85rem);
+    line-height: 1.35;
+    opacity: 0.85;
+    text-wrap: pretty;
+  }
+
+  /* ---- CTA optionnel ---- */
+  #shokz-hero2-{{ uid }} .sh2__cta {
+    display: inline-block;
+    background: var(--sh2-text);
+    color: var(--sh2-bg);
+    text-decoration: none;
+    font-weight: 600;
+    font-size: clamp(0.85rem, 1vw, 0.98rem);
+    padding: 0.7rem 1.6rem;
+    border-radius: 999px;
+  }
+
+  #shokz-hero2-{{ uid }} .sh2__cta:hover { opacity: 0.88; }
+
+  #shokz-hero2-{{ uid }} .sh2__cta:focus-visible {
+    outline: 2px solid var(--sh2-text);
+    outline-offset: 3px;
+  }
+
+  /* ---- Mobile : trois bandes empilées ---- */
+  @media screen and (max-width: 749px) {
+    #shokz-hero2-{{ uid }} .sh2__grid {
+      grid-template-columns: minmax(0, 1fr);
+      min-height: 0;
+    }
+
+    #shokz-hero2-{{ uid }} .sh2__media {
+      min-height: {{ s.min_height_mobile }}px;
+      padding: clamp(1rem, 4vw, 1.5rem);
+    }
+
+    #shokz-hero2-{{ uid }} .sh2__media--left { align-items: flex-start; }
+    #shokz-hero2-{{ uid }} .sh2__media--left .sh2__media-inner { margin-block-start: 4.5rem; }
+    #shokz-hero2-{{ uid }} .sh2__media--right { align-items: center; }
+
+    #shokz-hero2-{{ uid }} .sh2__logo { display: block; }
+
+    #shokz-hero2-{{ uid }} .sh2__content {
+      margin-inline: 0;
+      margin-block: calc(var(--sh2-slant-y) * -1);
+      padding-block: calc(clamp(1.5rem, 6vw, 2.5rem) + var(--sh2-slant-y));
+      clip-path: polygon(
+        0 var(--sh2-slant-y),
+        100% 0,
+        100% calc(100% - var(--sh2-slant-y)),
+        0 100%
+      );
+    }
+
+    #shokz-hero2-{{ uid }} .sh2__features { gap: 0.5rem; }
+    #shokz-hero2-{{ uid }} .sh2__feature { padding-inline: 0.4rem; }
+    #shokz-hero2-{{ uid }} .sh2__feature svg { width: 26px; height: 26px; }
+    #shokz-hero2-{{ uid }} .sh2__feature-title { font-size: 0.78rem; }
+    #shokz-hero2-{{ uid }} .sh2__feature-text { font-size: 0.7rem; }
+    #shokz-hero2-{{ uid }} .sh2__media-title { font-size: 1.1rem; }
+    #shokz-hero2-{{ uid }} .sh2__media-tagline { font-size: 0.85rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shokz-hero2-{{ uid }} img.sh2__bg { transition: none; }
+    #shokz-hero2-{{ uid }} .sh2__media:hover img.sh2__bg { transform: none; }
+  }
+</style>
+
+<section
+  id="shokz-hero2-{{ uid }}"
+  class="shokz-hero2"
+  aria-labelledby="shokz-hero2-title-{{ uid }}"
+>
+  <div class="sh2__grid">
+    {%- comment -%} ---------- Panneaux média (gauche et droite) ---------- {%- endcomment -%}
+    {%- for side in (1..2) -%}
+      {%- liquid
+        case side
+          when 1
+            assign pos = 'left'
+            assign p_img = s.left_image
+            assign p_img_m = s.left_image_mobile
+            assign p_alt = s.left_image_alt
+            assign p_prod = s.left_product
+            assign p_title = s.left_title
+            assign p_tag = s.left_tagline
+            assign show_logo = true
+          when 2
+            assign pos = 'right'
+            assign p_img = s.right_image
+            assign p_img_m = s.right_image_mobile
+            assign p_alt = s.right_image_alt
+            assign p_prod = s.right_product
+            assign p_title = s.right_title
+            assign p_tag = s.right_tagline
+            assign show_logo = false
+        endcase
+
+        if p_img_m == blank
+          assign p_img_m = p_img
+        endif
+        if p_title == blank and p_prod != blank
+          assign p_title = p_prod.title
+        endif
+        if p_alt == blank
+          assign p_alt = p_title
+        endif
+      -%}
+
+      {%- comment -%}
+        Le panneau central doit se placer entre les deux panneaux média :
+        on l'insère après le premier passage de la boucle.
+      {%- endcomment -%}
+      {%- if side == 2 -%}
+        <div class="sh2__content">
+          <{{ heading_tag }} class="sh2__heading" id="shokz-hero2-title-{{ uid }}">
+            {{- s.heading | escape | newline_to_br -}}
+          </{{ heading_tag }}>
+
+          <ul class="sh2__features">
+            {%- if s.feature_1_title != blank -%}
+              <li class="sh2__feature">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M6.5 8a5.5 5.5 0 1 1 8.4 4.7c-1.2.8-1.9 1.6-2.1 2.9-.2 1.3-1 2-2.1 2a1.9 1.9 0 0 1-1.9-1.9"/>
+                  <path d="M9.6 8.4a2.4 2.4 0 1 1 3.6 2.1"/>
+                  <path class="sh2-accent" fill="none" d="M17.8 5.6a7 7 0 0 1 1.7 3M19.6 3.2a9.6 9.6 0 0 1 2.2 4"/>
+                </svg>
+                <span class="sh2__feature-title">{{ s.feature_1_title | escape }}</span>
+                {%- if s.feature_1_text != blank -%}
+                  <span class="sh2__feature-text">{{ s.feature_1_text | escape }}</span>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+
+            {%- if s.feature_2_title != blank -%}
+              <li class="sh2__feature">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <path d="M4.6 19.4c-1.6-6 1.8-12.2 8.6-13.6 2.4-.5 4.6-.4 6.2-.1.3 1.7.4 4-.2 6.4-1.6 6.6-7.9 9.6-13.6 8"/>
+                  <path d="M5.4 18.6 18.8 5.9"/>
+                </svg>
+                <span class="sh2__feature-title">{{ s.feature_2_title | escape }}</span>
+                {%- if s.feature_2_text != blank -%}
+                  <span class="sh2__feature-text">{{ s.feature_2_text | escape }}</span>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+
+            {%- if s.feature_3_title != blank -%}
+              <li class="sh2__feature">
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                  <rect x="7.6" y="5.4" width="8.8" height="15" rx="2"/>
+                  <path d="M10.4 3.6h3.2"/>
+                  <rect class="sh2-accent" x="9.6" y="11" width="4.8" height="2.2" rx="0.6" stroke="none"/>
+                  <rect class="sh2-accent" x="9.6" y="14.6" width="4.8" height="2.2" rx="0.6" stroke="none"/>
+                </svg>
+                <span class="sh2__feature-title">{{ s.feature_3_title | escape }}</span>
+                {%- if s.feature_3_text != blank -%}
+                  <span class="sh2__feature-text">{{ s.feature_3_text | escape }}</span>
+                {%- endif -%}
+              </li>
+            {%- endif -%}
+          </ul>
+
+          {%- if s.cta_label != blank and s.cta_url != blank -%}
+            <a class="sh2__cta" href="{{ s.cta_url }}">{{ s.cta_label | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+
+      <div class="sh2__media sh2__media--{{ pos }}">
+        {%- if p_img != blank -%}
+          <picture>
+            <source
+              media="(max-width: 749px)"
+              srcset="
+                {{ p_img_m | image_url: width: 600 }} 600w,
+                {{ p_img_m | image_url: width: 900 }} 900w,
+                {{ p_img_m | image_url: width: 1200 }} 1200w
+              "
+              sizes="100vw"
+            >
+            <img
+              class="sh2__bg"
+              src="{{ p_img | image_url: width: 900 }}"
+              srcset="
+                {{ p_img | image_url: width: 600 }} 600w,
+                {{ p_img | image_url: width: 900 }} 900w,
+                {{ p_img | image_url: width: 1200 }} 1200w
+              "
+              sizes="(max-width: 749px) 100vw, 35vw"
+              width="{{ p_img.width }}"
+              height="{{ p_img.height }}"
+              alt="{{ p_alt | escape }}"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+        {%- endif -%}
+
+        {%- if show_logo and s.logo != blank -%}
+          <img
+            class="sh2__logo"
+            src="{{ s.logo | image_url: width: 300 }}"
+            width="{{ s.logo.width }}"
+            height="{{ s.logo.height }}"
+            alt="{{ s.logo_alt | escape }}"
+            loading="lazy"
+            decoding="async"
+          >
+        {%- endif -%}
+
+        <div class="sh2__media-inner">
+          {%- if p_prod != blank -%}
+            <a class="sh2__media-link" href="{{ p_prod.url }}">
+              <p class="sh2__media-title">{{ p_title | escape }}</p>
+            </a>
+          {%- else -%}
+            <p class="sh2__media-title">{{ p_title | escape }}</p>
+          {%- endif -%}
+
+          {%- if p_tag != blank -%}
+            <p class="sh2__media-tagline">{{ p_tag | escape | newline_to_br }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Hero Shokz — 3 panneaux",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Chargez des photos SANS texte incrusté : tout le texte est géré ci-dessous en HTML pour rester indexable par Google."
+    },
+    {
+      "type": "header",
+      "content": "Panneau central"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Niveau de titre",
+      "info": "Laissez h2 si le hero principal porte déjà le h1 de la page.",
+      "options": [
+        { "value": "h2", "label": "h2" },
+        { "value": "h3", "label": "h3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "textarea",
+      "id": "heading",
+      "label": "Titre",
+      "info": "Un retour à la ligne dans le champ = un retour à la ligne à l’écran.",
+      "default": "Conçu pour\nbouger avec vous."
+    },
+    {
+      "type": "text",
+      "id": "feature_1_title",
+      "label": "Argument 1 — titre",
+      "default": "Confort ouvert"
+    },
+    {
+      "type": "text",
+      "id": "feature_1_text",
+      "label": "Argument 1 — description",
+      "default": "Restez attentif à votre environnement"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_title",
+      "label": "Argument 2 — titre",
+      "default": "Léger & stable"
+    },
+    {
+      "type": "text",
+      "id": "feature_2_text",
+      "label": "Argument 2 — description",
+      "default": "Confort longue durée"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_title",
+      "label": "Argument 3 — titre",
+      "default": "Autonomie longue"
+    },
+    {
+      "type": "text",
+      "id": "feature_3_text",
+      "label": "Argument 3 — description",
+      "default": "Jusqu’à 12h d’écoute"
+    },
+    {
+      "type": "text",
+      "id": "cta_label",
+      "label": "Bouton — libellé (optionnel)"
+    },
+    {
+      "type": "url",
+      "id": "cta_url",
+      "label": "Bouton — lien (optionnel)"
+    },
+    {
+      "type": "header",
+      "content": "Logo (mobile uniquement)"
+    },
+    {
+      "type": "image_picker",
+      "id": "logo",
+      "label": "Logo"
+    },
+    {
+      "type": "text",
+      "id": "logo_alt",
+      "label": "Texte alternatif du logo",
+      "default": "Shokz Morocco"
+    },
+    {
+      "type": "header",
+      "content": "Panneau gauche"
+    },
+    {
+      "type": "product",
+      "id": "left_product",
+      "label": "Produit lié"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image",
+      "label": "Photo bureau"
+    },
+    {
+      "type": "image_picker",
+      "id": "left_image_mobile",
+      "label": "Photo mobile",
+      "info": "Laisser vide pour réutiliser la photo bureau."
+    },
+    {
+      "type": "text",
+      "id": "left_image_alt",
+      "label": "Texte alternatif de la photo",
+      "default": "Nageur portant un casque à conduction osseuse Shokz OpenSwim Pro"
+    },
+    {
+      "type": "text",
+      "id": "left_title",
+      "label": "Nom affiché",
+      "info": "Laisser vide pour utiliser le titre du produit.",
+      "default": "OpenSwim Pro"
+    },
+    {
+      "type": "textarea",
+      "id": "left_tagline",
+      "label": "Accroche",
+      "default": "Étanche. Fiable.\nRepoussez vos limites."
+    },
+    {
+      "type": "header",
+      "content": "Panneau droit"
+    },
+    {
+      "type": "product",
+      "id": "right_product",
+      "label": "Produit lié"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image",
+      "label": "Photo bureau"
+    },
+    {
+      "type": "image_picker",
+      "id": "right_image_mobile",
+      "label": "Photo mobile",
+      "info": "Laisser vide pour réutiliser la photo bureau."
+    },
+    {
+      "type": "text",
+      "id": "right_image_alt",
+      "label": "Texte alternatif de la photo",
+      "default": "Homme en ville portant un casque à conduction osseuse Shokz OpenRun Pro 2"
+    },
+    {
+      "type": "text",
+      "id": "right_title",
+      "label": "Nom affiché",
+      "default": "OpenRun Pro 2"
+    },
+    {
+      "type": "textarea",
+      "id": "right_tagline",
+      "label": "Accroche",
+      "default": "Puissant. Stable.\nPour chaque pas."
+    },
+    {
+      "type": "header",
+      "content": "Mise en page"
+    },
+    {
+      "type": "range",
+      "id": "min_height_desktop",
+      "label": "Hauteur minimale — bureau",
+      "min": 200,
+      "max": 480,
+      "step": 10,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "min_height_mobile",
+      "label": "Hauteur des bandes — mobile",
+      "min": 180,
+      "max": 460,
+      "step": 10,
+      "unit": "px",
+      "default": 300
+    },
+    {
+      "type": "range",
+      "id": "slant",
+      "label": "Inclinaison des séparations — bureau",
+      "min": 0,
+      "max": 14,
+      "step": 1,
+      "unit": "%",
+      "default": 7
+    },
+    {
+      "type": "range",
+      "id": "slant_mobile",
+      "label": "Inclinaison des séparations — mobile",
+      "min": 0,
+      "max": 40,
+      "step": 2,
+      "unit": "px",
+      "default": 18
+    },
+    {
+      "type": "range",
+      "id": "scrim_opacity",
+      "label": "Assombrissement des photos",
+      "info": "Améliore la lisibilité du texte posé sur les photos.",
+      "min": 0,
+      "max": 100,
+      "step": 5,
+      "unit": "%",
+      "default": 60
+    },
+    {
+      "type": "header",
+      "content": "Couleurs"
+    },
+    {
+      "type": "color",
+      "id": "color_panel_bg",
+      "label": "Fond du panneau central",
+      "default": "#12161a"
+    },
+    {
+      "type": "color",
+      "id": "color_panel_text",
+      "label": "Texte du panneau central",
+      "default": "#ffffff"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Accent des icônes",
+      "default": "#f4610f"
+    },
+    {
+      "type": "color",
+      "id": "color_media_text",
+      "label": "Texte sur les photos",
+      "default": "#ffffff"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Hero Shokz — 3 panneaux"
+    }
+  ]
+}
+{% endschema %}

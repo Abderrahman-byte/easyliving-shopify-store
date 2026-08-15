@@ -1,0 +1,402 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Section : contact-info (Shokz Morocco)
+  ---------------------------------------------------------------------------
+  Moyens de contact : WhatsApp et e-mail, en liens cliquables.
+
+  DEUX FAÇONS DE L'UTILISER
+  -------------------------
+  A. En section (recommandé, modifiable dans l'éditeur de thème)
+     1. Copier ce fichier dans  themes/<votre-theme>/sections/contact-info.liquid
+     2. Personnaliser > page Contact > Ajouter une section > "Contact — WhatsApp"
+
+  B. En bloc « Liquid personnalisé » (copier-coller rapide)
+     1. Personnaliser > page Contact > Ajouter une section > "Liquid personnalisé"
+     2. Coller tout ce fichier SAUF le bloc de configuration final
+        (de la balise « schema » jusqu'à « endschema » inclus).
+        Les valeurs par défaut ci-dessous (numéro, e-mail, horaires) s'appliquent
+        automatiquement : rien d'autre à modifier.
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+
+  # Valeurs par défaut : utilisées telles quelles en « Liquid personnalisé ».
+  assign wa_number = s.whatsapp_number | default: '212773947303'
+  assign wa_display = s.whatsapp_display | default: '+212 773 947 303'
+  assign wa_message = s.whatsapp_message | default: 'Bonjour, je souhaite des informations sur les écouteurs Shokz.'
+  assign email = s.email | default: 'shokzmorocco@gmail.com'
+  assign hours = s.hours | default: 'Lundi – Samedi, 9h – 19h'
+
+  assign heading = s.heading | default: 'Une question ? Écrivez-nous.'
+  assign intro = s.intro | default: 'Notre équipe répond en français et en darija, du lundi au samedi. Le plus rapide reste WhatsApp.'
+
+  assign wa_label = s.whatsapp_label | default: 'Écrire sur WhatsApp'
+  assign wa_note = s.whatsapp_note | default: 'Réponse en quelques minutes'
+  assign email_label = s.email_label | default: 'Envoyer un e-mail'
+  assign email_note = s.email_note | default: 'Réponse sous 24 h'
+
+  assign heading_tag = s.heading_tag | default: 'h2'
+  assign accent = s.color_accent | default: '#25D366'
+  assign ink = s.color_text | default: '#12161a'
+  assign card_bg = s.color_card_bg | default: '#f4f2ef'
+  assign show_schema = true
+  if s.show_schema == false
+    assign show_schema = false
+  endif
+
+  # Seul le message est encodé : encoder l'URL entière casserait le « https:// ».
+  assign wa_text = wa_message | url_param_escape
+  assign wa_clean = wa_number | strip | replace: ' ', '' | replace: '+', ''
+  assign wa_href = 'https://wa.me/' | append: wa_clean | append: '?text=' | append: wa_text
+-%}
+
+<style>
+  #shokz-contact-{{ section.id }} {
+    --sc-accent: {{ accent }};
+    --sc-ink: {{ ink }};
+    --sc-card: {{ card_bg }};
+
+    max-width: var(--page-width, 1200px);
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 3rem);
+    color: var(--sc-ink);
+  }
+
+  #shokz-contact-{{ section.id }} .sc__heading {
+    margin: 0 0 0.5rem;
+    font-family: var(--font-heading--family, var(--font-body--family, inherit));
+    font-weight: 700;
+    line-height: 1.15;
+    font-size: clamp(1.3rem, 2.4vw, 2rem);
+    text-wrap: balance;
+  }
+
+  #shokz-contact-{{ section.id }} .sc__intro {
+    margin: 0 0 clamp(1.25rem, 3vw, 2rem);
+    max-width: 42rem;
+    font-size: clamp(0.9rem, 1.05vw, 1.05rem);
+    line-height: 1.5;
+    opacity: 0.85;
+    text-wrap: pretty;
+  }
+
+  #shokz-contact-{{ section.id }} .sc__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: clamp(0.75rem, 2vw, 1.25rem);
+  }
+
+  #shokz-contact-{{ section.id }} .sc__card {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    background: var(--sc-card);
+    border: 1px solid rgba(0, 0, 0, 0.07);
+    border-radius: 14px;
+    padding: clamp(0.9rem, 2vw, 1.15rem);
+    text-decoration: none;
+    color: inherit;
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+  }
+
+  #shokz-contact-{{ section.id }} .sc__card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.08);
+  }
+
+  #shokz-contact-{{ section.id }} .sc__card:focus-visible {
+    outline: 2px solid var(--sc-ink);
+    outline-offset: 3px;
+  }
+
+  #shokz-contact-{{ section.id }} .sc__card--wa {
+    background: var(--sc-accent);
+    border-color: transparent;
+    color: #fff;
+  }
+
+  #shokz-contact-{{ section.id }} .sc__icon {
+    flex: 0 0 auto;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border-radius: 50%;
+    background: rgba(0, 0, 0, 0.06);
+  }
+
+  #shokz-contact-{{ section.id }} .sc__card--wa .sc__icon {
+    background: rgba(255, 255, 255, 0.22);
+  }
+
+  #shokz-contact-{{ section.id }} .sc__icon svg {
+    width: 22px;
+    height: 22px;
+    fill: currentColor;
+  }
+
+  #shokz-contact-{{ section.id }} .sc__label {
+    display: block;
+    font-weight: 700;
+    line-height: 1.25;
+    font-size: clamp(0.9rem, 1.05vw, 1rem);
+  }
+
+  #shokz-contact-{{ section.id }} .sc__value {
+    display: block;
+    font-size: 0.9rem;
+    line-height: 1.35;
+    overflow-wrap: anywhere;
+  }
+
+  #shokz-contact-{{ section.id }} .sc__note {
+    display: block;
+    font-size: 0.78rem;
+    line-height: 1.3;
+    opacity: 0.75;
+    margin-block-start: 0.15rem;
+  }
+
+  #shokz-contact-{{ section.id }} .sc__hours {
+    margin: clamp(1rem, 2.5vw, 1.5rem) 0 0;
+    font-size: 0.88rem;
+    opacity: 0.75;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shokz-contact-{{ section.id }} .sc__card { transition: none; }
+    #shokz-contact-{{ section.id }} .sc__card:hover { transform: none; }
+  }
+</style>
+
+<div id="shokz-contact-{{ section.id }}" class="shokz-contact">
+  <{{ heading_tag }} class="sc__heading">{{ heading | escape }}</{{ heading_tag }}>
+
+  {%- if intro != blank -%}
+    <p class="sc__intro">{{ intro | escape }}</p>
+  {%- endif -%}
+
+  <ul class="sc__list">
+    {%- if wa_number != blank -%}
+      <li>
+        <a
+          class="sc__card sc__card--wa"
+          href="{{ wa_href }}"
+          target="_blank"
+          rel="noopener"
+          aria-label="{{ wa_label | escape }} — {{ wa_display | escape }}"
+        >
+          <span class="sc__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.1-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.4-.7-1.7-.8s-.4-.1-.5.1-.6.8-.7 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.5s-.5-1.3-.7-1.7-.4-.4-.5-.4h-.5a1 1 0 0 0-.7.3A2.9 2.9 0 0 0 7 8.4a5 5 0 0 0 1.1 2.7 11.4 11.4 0 0 0 4.4 3.9c1.6.6 2.2.7 3 .6a2.6 2.6 0 0 0 1.7-1.2 2.1 2.1 0 0 0 .1-1.2c0-.1-.2-.2-.4-.3Z"/>
+            </svg>
+          </span>
+          <span>
+            <span class="sc__label">{{ wa_label | escape }}</span>
+            <span class="sc__value">{{ wa_display | escape }}</span>
+            {%- if wa_note != blank -%}
+              <span class="sc__note">{{ wa_note | escape }}</span>
+            {%- endif -%}
+          </span>
+        </a>
+      </li>
+    {%- endif -%}
+
+    {%- if email != blank -%}
+      <li>
+        <a
+          class="sc__card"
+          href="mailto:{{ email | strip }}"
+          aria-label="{{ email_label | escape }} — {{ email | escape }}"
+        >
+          <span class="sc__icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" focusable="false">
+              <path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1Zm9 8.1L4.4 7.2 3.6 8.3 12 15l8.4-6.7-.8-1.1Z"/>
+            </svg>
+          </span>
+          <span>
+            <span class="sc__label">{{ email_label | escape }}</span>
+            <span class="sc__value">{{ email | escape }}</span>
+            {%- if email_note != blank -%}
+              <span class="sc__note">{{ email_note | escape }}</span>
+            {%- endif -%}
+          </span>
+        </a>
+      </li>
+    {%- endif -%}
+  </ul>
+
+  {%- if hours != blank -%}
+    <p class="sc__hours">🕘 {{ hours | escape }}</p>
+  {%- endif -%}
+
+  {%- comment -%}
+    Balisage ContactPoint : aide Google à associer le numéro et l'e-mail à la boutique.
+  {%- endcomment -%}
+  {%- if show_schema -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Organization",
+        "name": {{ shop.name | json }},
+        "url": {{ shop.url | json }},
+        "email": {{ email | json }},
+        "contactPoint": [
+          {
+            "@type": "ContactPoint",
+            "contactType": "customer service",
+            "email": {{ email | json }},
+            "areaServed": "MA",
+            "availableLanguage": ["fr", "ar"]
+          }
+        ]
+      }
+    </script>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Contact — WhatsApp",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "header",
+      "content": "Texte d’introduction"
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Niveau de titre",
+      "options": [
+        { "value": "h1", "label": "h1" },
+        { "value": "h2", "label": "h2" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Une question ? Écrivez-nous."
+    },
+    {
+      "type": "textarea",
+      "id": "intro",
+      "label": "Texte d’introduction",
+      "default": "Notre équipe répond en français et en darija, du lundi au samedi. Le plus rapide reste WhatsApp."
+    },
+    {
+      "type": "header",
+      "content": "WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_number",
+      "label": "Numéro WhatsApp (format international, sans + ni espaces)",
+      "info": "Exemple : 212773947303",
+      "default": "212773947303"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_display",
+      "label": "Numéro affiché",
+      "default": "+212 773 947 303"
+    },
+    {
+      "type": "textarea",
+      "id": "whatsapp_message",
+      "label": "Message pré-rempli",
+      "info": "Texte déjà écrit dans WhatsApp quand le client clique.",
+      "default": "Bonjour, je souhaite des informations sur les écouteurs Shokz."
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_label",
+      "label": "Libellé",
+      "default": "Écrire sur WhatsApp"
+    },
+    {
+      "type": "text",
+      "id": "whatsapp_note",
+      "label": "Précision",
+      "default": "Réponse en quelques minutes"
+    },
+    {
+      "type": "header",
+      "content": "E-mail"
+    },
+    {
+      "type": "text",
+      "id": "email",
+      "label": "Adresse e-mail",
+      "default": "shokzmorocco@gmail.com"
+    },
+    {
+      "type": "text",
+      "id": "email_label",
+      "label": "Libellé",
+      "default": "Envoyer un e-mail"
+    },
+    {
+      "type": "text",
+      "id": "email_note",
+      "label": "Précision",
+      "default": "Réponse sous 24 h"
+    },
+    {
+      "type": "header",
+      "content": "Horaires"
+    },
+    {
+      "type": "text",
+      "id": "hours",
+      "label": "Horaires affichés",
+      "default": "Lundi – Samedi, 9h – 19h"
+    },
+    {
+      "type": "header",
+      "content": "Référencement"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_schema",
+      "label": "Ajouter le balisage ContactPoint (schema.org)",
+      "info": "Aide Google à associer le numéro et l’e-mail à la boutique.",
+      "default": true
+    },
+    {
+      "type": "header",
+      "content": "Couleurs"
+    },
+    {
+      "type": "color",
+      "id": "color_accent",
+      "label": "Couleur WhatsApp",
+      "default": "#25D366"
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Texte",
+      "default": "#12161a"
+    },
+    {
+      "type": "color",
+      "id": "color_card_bg",
+      "label": "Fond des cartes",
+      "default": "#f4f2ef"
+    }
+  ],
+  "presets": [
+    {
+      "name": "Contact — WhatsApp"
+    }
+  ]
+}
+{% endschema %}
