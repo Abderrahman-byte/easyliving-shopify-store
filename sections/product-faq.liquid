@@ -1,0 +1,273 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Section : product-faq (Shokz Morocco)
+  ---------------------------------------------------------------------------
+  Questions fréquentes en accordéon, avec balisage FAQPage (schema.org).
+
+  Pourquoi : les fiches produit contiennent déjà les specs, mais sous forme de
+  tableaux. Le balisage FAQPage transforme ces informations en questions-réponses
+  directement citables par Google et par les moteurs de réponse IA (ChatGPT,
+  Perplexity, AI Overviews).
+
+  À savoir : Google n'affiche plus les extraits enrichis FAQ pour les sites
+  marchands. Le balisage reste utile pour la compréhension du contenu et pour
+  les moteurs génératifs — c'est là que se situe le gain.
+
+  Installation :
+    1. Personnaliser > modèle Produit > Ajouter une section > "FAQ produit"
+    2. Ajouter une question par bloc. Écrire des réponses courtes et factuelles :
+       ce sont elles qui seront citées.
+
+  Accordéon en <details>/<summary> : aucun JavaScript, accessible au clavier,
+  et le contenu reste lisible par les robots même replié.
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign heading_tag = s.heading_tag | default: 'h2'
+-%}
+
+<style>
+  #shokz-faq-{{ section.id }} {
+    --sf-ink: {{ s.color_text }};
+    --sf-line: {{ s.color_border }};
+
+    max-width: {{ s.max_width }}px;
+    margin-inline: auto;
+    padding: clamp(1.5rem, 4vw, 3rem) clamp(1.25rem, 4vw, 2rem);
+    color: var(--sf-ink);
+  }
+
+  #shokz-faq-{{ section.id }} .sf__heading {
+    margin: 0 0 clamp(0.75rem, 2vw, 1.25rem);
+    font-family: var(--font-heading--family, var(--font-body--family, inherit));
+    font-weight: 700;
+    line-height: 1.2;
+    font-size: clamp(1.2rem, 2.2vw, 1.75rem);
+    text-wrap: balance;
+  }
+
+  #shokz-faq-{{ section.id }} .sf__item {
+    border-block-end: 1px solid var(--sf-line);
+  }
+
+  #shokz-faq-{{ section.id }} .sf__item:first-of-type {
+    border-block-start: 1px solid var(--sf-line);
+  }
+
+  #shokz-faq-{{ section.id }} .sf__q {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    width: 100%;
+    padding: clamp(0.85rem, 2vw, 1.1rem) 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 600;
+    line-height: 1.35;
+    font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+  }
+
+  /* Masque le triangle natif (Safari inclus). */
+  #shokz-faq-{{ section.id }} .sf__q::-webkit-details-marker { display: none; }
+
+  #shokz-faq-{{ section.id }} .sf__q:focus-visible {
+    outline: 2px solid var(--sf-ink);
+    outline-offset: 2px;
+  }
+
+  #shokz-faq-{{ section.id }} .sf__icon {
+    flex: 0 0 auto;
+    width: 20px;
+    height: 20px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 2;
+    stroke-linecap: round;
+    transition: transform 0.2s ease;
+  }
+
+  #shokz-faq-{{ section.id }} details[open] .sf__icon { transform: rotate(45deg); }
+
+  #shokz-faq-{{ section.id }} .sf__a {
+    padding-block-end: clamp(0.85rem, 2vw, 1.15rem);
+    max-width: 46rem;
+    font-size: clamp(0.85rem, 1vw, 0.98rem);
+    line-height: 1.55;
+    opacity: 0.88;
+    text-wrap: pretty;
+  }
+
+  #shokz-faq-{{ section.id }} .sf__a > :first-child { margin-block-start: 0; }
+  #shokz-faq-{{ section.id }} .sf__a > :last-child { margin-block-end: 0; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #shokz-faq-{{ section.id }} .sf__icon { transition: none; }
+  }
+</style>
+
+<section id="shokz-faq-{{ section.id }}" class="shokz-faq">
+  {%- if s.heading != blank -%}
+    <{{ heading_tag }} class="sf__heading">{{ s.heading | escape }}</{{ heading_tag }}>
+  {%- endif -%}
+
+  {%- for block in section.blocks -%}
+    {%- if block.settings.question != blank and block.settings.answer != blank -%}
+      <details class="sf__item" {{ block.shopify_attributes }}{% if forloop.first and s.open_first %} open{% endif %}>
+        <summary class="sf__q">
+          <span>{{ block.settings.question | escape }}</span>
+          <svg class="sf__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+            <path d="M12 5v14M5 12h14"/>
+          </svg>
+        </summary>
+        <div class="sf__a">{{ block.settings.answer }}</div>
+      </details>
+    {%- endif -%}
+  {%- endfor -%}
+</section>
+
+{%- comment -%}
+  Balisage FAQPage : construit avec un compteur pour que les virgules restent
+  valides même si un bloc est incomplet et se trouve ignoré.
+{%- endcomment -%}
+{%- assign emitted = 0 -%}
+{%- capture faq_entities -%}
+  {%- for block in section.blocks -%}
+    {%- if block.settings.question != blank and block.settings.answer != blank -%}
+      {%- if emitted > 0 -%},{%- endif -%}
+      {
+        "@type": "Question",
+        "name": {{ block.settings.question | strip_html | strip_newlines | json }},
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": {{ block.settings.answer | strip_html | strip_newlines | strip | json }}
+        }
+      }
+      {%- assign emitted = emitted | plus: 1 -%}
+    {%- endif -%}
+  {%- endfor -%}
+{%- endcapture -%}
+
+{%- if emitted > 0 -%}
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      "mainEntity": [{{ faq_entities }}]
+    }
+  </script>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "FAQ produit",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Chaque bloc devient une question-réponse, en accordéon et en balisage FAQPage. Réponses courtes et factuelles : ce sont elles que Google et les IA citent."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Niveau de titre",
+      "options": [
+        { "value": "h2", "label": "h2" },
+        { "value": "h3", "label": "h3" }
+      ],
+      "default": "h2"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Titre",
+      "default": "Questions fréquentes"
+    },
+    {
+      "type": "checkbox",
+      "id": "open_first",
+      "label": "Ouvrir la première question",
+      "default": true
+    },
+    {
+      "type": "range",
+      "id": "max_width",
+      "label": "Largeur maximale",
+      "min": 600,
+      "max": 1400,
+      "step": 50,
+      "unit": "px",
+      "default": 900
+    },
+    {
+      "type": "color",
+      "id": "color_text",
+      "label": "Texte",
+      "default": "#12161a"
+    },
+    {
+      "type": "color",
+      "id": "color_border",
+      "label": "Séparateurs",
+      "default": "#e2ded8"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "faq",
+      "name": "Question",
+      "settings": [
+        {
+          "type": "text",
+          "id": "question",
+          "label": "Question",
+          "default": "Quel est le délai de livraison au Maroc ?"
+        },
+        {
+          "type": "richtext",
+          "id": "answer",
+          "label": "Réponse",
+          "default": "<p>Nous livrons partout au Maroc sous 24 à 48 h ouvrées. Le paiement à la livraison est disponible, et une remise de 5 % s’applique en cas de paiement par virement bancaire.</p>"
+        }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "FAQ produit",
+      "blocks": [
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Quel est le délai de livraison au Maroc ?",
+            "answer": "<p>Nous livrons partout au Maroc sous 24 à 48 h ouvrées. Le paiement à la livraison est disponible, et une remise de 5 % s’applique en cas de paiement par virement bancaire.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Les produits sont-ils authentiques et garantis ?",
+            "answer": "<p>Oui. Tous nos écouteurs sont des produits Shokz d’origine, livrés scellés avec leur carte de garantie. La garantie officielle est de 2 ans.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Puis-je retourner le produit s’il ne me convient pas ?",
+            "answer": "<p>Vous disposez de 30 jours après réception pour demander un retour, à condition que le produit soit non utilisé et dans son emballage d’origine complet. Contactez-nous avant tout renvoi.</p>"
+          }
+        },
+        {
+          "type": "faq",
+          "settings": {
+            "question": "Comment fonctionne la conduction osseuse ?",
+            "answer": "<p>Le son est transmis par de légères vibrations à travers les os de la pommette, directement vers l’oreille interne. Vos oreilles restent libres : vous entendez votre musique tout en restant attentif à la circulation et à votre environnement.</p>"
+          }
+        }
+      ]
+    }
+  ]
+}
+{% endschema %}
