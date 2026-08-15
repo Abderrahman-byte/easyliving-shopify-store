@@ -18,6 +18,16 @@
   elsif filter_style == 'vertical'
     assign is_vertical = true
   endif
+
+  # Libellé de devise des champs du filtre prix.
+  # cart.currency.symbol renvoie « د.م. » pour le MAD, ce qui jure sur une
+  # boutique en français. On reprend donc le suffixe du format monétaire de la
+  # boutique (« {{amount}} DH » -> « DH »), qui reste ainsi toujours cohérent
+  # avec les prix affichés partout ailleurs.
+  assign currency_label = shop.money_format | strip_html | split: '}}' | last | strip
+  if currency_label == blank
+    assign currency_label = cart.currency.iso_code
+  endif
 -%}
 {% capture accordion_children %}
   <details
@@ -110,7 +120,7 @@
                 class="field__label price-facet__label"
                 for="{{ filter.label | escape }}-GTE-{{ id_prefix }}"
               >
-                {{ cart.currency.symbol }}
+                {{ currency_label }}
               </label>
             </div>
 
@@ -137,7 +147,7 @@
                 class="field__label price-facet__label"
                 for="{{ filter.label | escape }}-LTE-{{ id_prefix }}"
               >
-                {{ cart.currency.symbol }}
+                {{ currency_label }}
               </label>
             </div>
           </div>
