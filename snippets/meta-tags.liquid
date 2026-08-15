@@ -96,9 +96,14 @@
 {%- endif -%}
 
 {%- if request.page_type == 'product' -%}
+  {%- comment -%}
+    Valeur machine, pas un prix mis en forme. money_without_currency suit le
+    format de la boutique : avec un séparateur d'espace il produirait
+    « 1 349 », que les lecteurs Open Graph ne savent pas interpréter.
+  {%- endcomment -%}
   <meta
     property="og:price:amount"
-    content="{{ product.price | money_without_currency | strip_html }}"
+    content="{{ product.price | divided_by: 100.0 }}"
   >
   <meta
     property="og:price:currency"
