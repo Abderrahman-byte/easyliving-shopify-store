@@ -57,6 +57,72 @@
     ]
   },
   {
+    "name": "SEO & réseaux",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Ces informations alimentent les aperçus de partage (Facebook, WhatsApp) et le balisage Organization lu par Google et les moteurs de réponse IA."
+      },
+      {
+        "type": "header",
+        "content": "Image de partage"
+      },
+      {
+        "type": "image_picker",
+        "id": "seo_share_image",
+        "label": "Image de partage par défaut",
+        "info": "Utilisée quand la page n’a pas d’image propre (accueil, collections, contact). Format conseillé : 1200 × 630 px."
+      },
+      {
+        "type": "header",
+        "content": "Identité de la boutique"
+      },
+      {
+        "type": "textarea",
+        "id": "seo_description",
+        "label": "Description de la boutique",
+        "info": "Une à deux phrases décrivant la boutique. Utilisée dans le balisage Organization.",
+        "default": "Shokz Morocco distribue les écouteurs à conduction osseuse Shokz au Maroc : OpenRun, OpenRun Pro 2, OpenSwim Pro, OpenMove et OpenFit. Livraison partout au Maroc et garantie officielle 2 ans."
+      },
+      {
+        "type": "text",
+        "id": "seo_email",
+        "label": "E-mail de contact",
+        "default": "shokzmorocco@gmail.com"
+      },
+      {
+        "type": "text",
+        "id": "seo_whatsapp",
+        "label": "Numéro WhatsApp",
+        "info": "Format international, exemple : +212773947303",
+        "default": "+212773947303"
+      },
+      {
+        "type": "header",
+        "content": "Profils sociaux"
+      },
+      {
+        "type": "paragraph",
+        "content": "Renseignez vos profils : ils sont déclarés en « sameAs », ce qui aide Google et les IA à relier le site à vos pages."
+      },
+      {
+        "type": "url",
+        "id": "seo_facebook",
+        "label": "Facebook"
+      },
+      {
+        "type": "url",
+        "id": "seo_instagram",
+        "label": "Instagram"
+      },
+      {
+        "type": "url",
+        "id": "seo_tiktok",
+        "label": "TikTok"
+      }
+    ]
+  },
+  {
     "name": "t:names.colors",
     "settings": [
       {

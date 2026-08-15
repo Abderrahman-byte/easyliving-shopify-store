@@ -17,9 +17,10 @@
   name="view-transition"
   content="same-origin"
 >
+{%- comment -%} Couleur de la barre d'adresse sur mobile. {%- endcomment -%}
 <meta
   name="theme-color"
-  content=""
+  content="#ffffff"
 >
 
 {%- liquid
@@ -58,22 +59,39 @@
   content="{{ og_description | escape }}"
 >
 
-{%- if page_image -%}
+{%- comment -%}
+  page_image n'existe que sur les pages produit et article. Sans repli, l'accueil,
+  les collections et les pages n'ont aucune image de partage (aperçu vide sur
+  Facebook, Instagram et WhatsApp).
+{%- endcomment -%}
+{%- liquid
+  assign share_image = page_image | default: settings.seo_share_image | default: settings.logo
+-%}
+
+{%- if share_image -%}
   <meta
     property="og:image"
-    content="http:{{ page_image | image_url }}"
+    content="https:{{ share_image | image_url }}"
   >
   <meta
     property="og:image:secure_url"
-    content="https:{{ page_image | image_url }}"
+    content="https:{{ share_image | image_url }}"
   >
   <meta
     property="og:image:width"
-    content="{{ page_image.width }}"
+    content="{{ share_image.width }}"
   >
   <meta
     property="og:image:height"
-    content="{{ page_image.height }}"
+    content="{{ share_image.height }}"
+  >
+  <meta
+    property="og:image:alt"
+    content="{{ og_title | escape }}"
+  >
+  <meta
+    name="twitter:image"
+    content="https:{{ share_image | image_url }}"
   >
 {%- endif -%}
 
