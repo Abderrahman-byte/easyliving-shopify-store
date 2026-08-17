@@ -24,7 +24,22 @@
 >
 
 {%- liquid
-  assign og_title = page_title | default: shop.name
+  # Le suffixe de marque utilise « Shokz Maroc » et non shop.name
+  # (« Shokz Morocco ») : c'est l'orthographe réellement tapée dans Google ici.
+  # Un titre personnalisé qui contient déjà shop.name voit cette occurrence
+  # remplacée, pour éviter « … Shokz Morocco – Shokz Maroc ».
+  assign brand_name = 'Shokz Maroc'
+  assign seo_title = page_title | default: brand_name
+  assign append_brand = false
+  unless seo_title contains brand_name
+    if seo_title contains shop.name
+      assign seo_title = seo_title | replace: shop.name, brand_name
+    else
+      assign append_brand = true
+    endif
+  endunless
+
+  assign og_title = seo_title
   assign og_url = canonical_url | default: request.origin
   assign og_type = 'website'
   assign og_description = page_description | default: shop.description | default: shop.name
@@ -131,10 +146,10 @@
 >
 
 <title>
-  {{ page_title }}
+  {{ seo_title }}
   {%- if current_tags %} &ndash; tagged "{{ current_tags | join: ', ' }}"{% endif -%}
   {%- if current_page != 1 %} &ndash; Page {{ current_page }}{% endif -%}
-  {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+  {%- if append_brand %} &ndash; {{ brand_name }}{% endif -%}
 </title>
 
 <link
