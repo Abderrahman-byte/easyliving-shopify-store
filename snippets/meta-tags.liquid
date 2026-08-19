@@ -24,11 +24,10 @@
 >
 
 {%- liquid
-  # Le suffixe de marque utilise « Shokz Maroc » et non shop.name
-  # (« Shokz Morocco ») : c'est l'orthographe réellement tapée dans Google ici.
-  # Un titre personnalisé qui contient déjà shop.name voit cette occurrence
-  # remplacée, pour éviter « … Shokz Morocco – Shokz Maroc ».
-  assign brand_name = 'Shokz Maroc'
+  # Le suffixe de marque suit shop.name : la boutique s'appelle désormais
+  # EasyLiving Maroc. Ne jamais le figer en dur — c'est ce qui avait produit
+  # « … EasyLiving Maroc – Shokz Maroc » après le changement de marque.
+  assign brand_name = shop.name
   assign seo_title = page_title | default: brand_name
   assign append_brand = false
   unless seo_title contains brand_name

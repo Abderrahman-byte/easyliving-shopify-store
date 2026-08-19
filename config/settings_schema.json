@@ -82,7 +82,7 @@
         "id": "seo_description",
         "label": "Description de la boutique",
         "info": "Une à deux phrases décrivant la boutique. Utilisée dans le balisage Organization.",
-        "default": "Shokz Morocco distribue les écouteurs à conduction osseuse Shokz au Maroc : OpenRun, OpenRun Pro 2, OpenSwim Pro, OpenMove et OpenFit. Livraison partout au Maroc et garantie officielle 2 ans."
+        "default": "EasyLiving Maroc distribue les écouteurs à conduction osseuse Shokz au Maroc : OpenRun, OpenRun Pro 2, OpenSwim Pro, OpenMove et OpenFit. Livraison partout au Maroc et garantie officielle 2 ans."
       },
       {
         "type": "text",
