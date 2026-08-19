@@ -9,11 +9,9 @@
  */
 {
   "current": {
-    "logo": "shopify://shop_images/Shokz_Logo_Vector.svg_1.png",
-    "logo_inverse": "shopify://shop_images/Shokz_Logo_Vector_svg_f63d6263-adc6-4f31-a219-889a3bd89c1a.png",
-    "logo_height": 40,
+    "logo": "shopify://shop_images/Easy_Living_1.png",
+    "logo_height": 47,
     "logo_height_mobile": 30,
-    "favicon": "shopify://shop_images/Shokz_Favicon-black.svg_2.png",
     "seo_instagram": "https://www.instagram.com/shokzmorocco/",
     "type_body_font": "assistant_n4",
     "type_subheading_font": "assistant_n3",
@@ -116,7 +114,7 @@
       },
       "scheme-2": {
         "settings": {
-          "background": "#121212",
+          "background": "#00554C",
           "foreground_heading": "#ffffff",
           "foreground": "#f0f1f4",
           "primary": "#d3d5de",
