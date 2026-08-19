@@ -12,7 +12,7 @@
     "logo": "shopify://shop_images/Easy_Living_1.png",
     "logo_height": 47,
     "logo_height_mobile": 30,
-    "seo_instagram": "https://www.instagram.com/shokzmorocco/",
+    "seo_instagram": "https://www.instagram.com/easyliving.ma/",
     "type_body_font": "assistant_n4",
     "type_subheading_font": "assistant_n3",
     "type_heading_font": "merriweather_sans_n7",
@@ -114,7 +114,7 @@
       },
       "scheme-2": {
         "settings": {
-          "background": "#00554C",
+          "background": "#00554c",
           "foreground_heading": "#ffffff",
           "foreground": "#f0f1f4",
           "primary": "#d3d5de",
