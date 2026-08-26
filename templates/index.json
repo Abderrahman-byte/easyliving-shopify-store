@@ -352,6 +352,44 @@
         "padding-block-end": 24
       }
     },
+    "hero_2_LNtRLF": {
+      "type": "hero-2",
+      "name": "Hero Shokz — 3 panneaux",
+      "settings": {
+        "heading_tag": "h2",
+        "heading": "Conçu pour\nbouger avec vous.",
+        "feature_1_title": "Confort ouvert",
+        "feature_1_text": "Restez attentif à votre environnement",
+        "feature_2_title": "Léger & stable",
+        "feature_2_text": "Confort longue durée",
+        "feature_3_title": "Autonomie longue",
+        "feature_3_text": "Jusqu’à 12h d’écoute",
+        "cta_label": "",
+        "cta_url": "",
+        "logo_alt": "EasyLiving Maroc",
+        "left_product": "shokz-openswim-pro",
+        "left_image": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_56_24_PM.png",
+        "left_image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_59_54_PM.png",
+        "left_image_alt": "Nageur portant un casque à conduction osseuse Shokz OpenSwim Pro",
+        "left_title": "OpenSwim Pro",
+        "left_tagline": "Étanche. Fiable.\nRepoussez vos limites.",
+        "right_product": "shokz-openrun-pro-2-noir",
+        "right_image": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_57_04_PM.png",
+        "right_image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_09_00_21_PM.png",
+        "right_image_alt": "Homme en ville portant un casque à conduction osseuse Shokz OpenRun Pro 2",
+        "right_title": "OpenRun Pro 2",
+        "right_tagline": "Puissant. Stable.\nPour chaque pas.",
+        "min_height_desktop": 300,
+        "min_height_mobile": 300,
+        "slant": 7,
+        "slant_mobile": 18,
+        "scrim_opacity": 60,
+        "color_panel_bg": "#12161a",
+        "color_panel_text": "#ffffff",
+        "color_accent": "#f4610f",
+        "color_media_text": "#ffffff"
+      }
+    },
     "17877662112fe23663": {
       "type": "_blocks",
       "blocks": {
@@ -420,44 +458,6 @@
         "gradient_direction": "to top",
         "padding-block-start": 0,
         "padding-block-end": 0
-      }
-    },
-    "hero_2_LNtRLF": {
-      "type": "hero-2",
-      "name": "Hero Shokz — 3 panneaux",
-      "settings": {
-        "heading_tag": "h2",
-        "heading": "Conçu pour\nbouger avec vous.",
-        "feature_1_title": "Confort ouvert",
-        "feature_1_text": "Restez attentif à votre environnement",
-        "feature_2_title": "Léger & stable",
-        "feature_2_text": "Confort longue durée",
-        "feature_3_title": "Autonomie longue",
-        "feature_3_text": "Jusqu’à 12h d’écoute",
-        "cta_label": "",
-        "cta_url": "",
-        "logo_alt": "EasyLiving Maroc",
-        "left_product": "shokz-openswim-pro",
-        "left_image": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_56_24_PM.png",
-        "left_image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_59_54_PM.png",
-        "left_image_alt": "Nageur portant un casque à conduction osseuse Shokz OpenSwim Pro",
-        "left_title": "OpenSwim Pro",
-        "left_tagline": "Étanche. Fiable.\nRepoussez vos limites.",
-        "right_product": "shokz-openrun-pro-2-noir",
-        "right_image": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_57_04_PM.png",
-        "right_image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_09_00_21_PM.png",
-        "right_image_alt": "Homme en ville portant un casque à conduction osseuse Shokz OpenRun Pro 2",
-        "right_title": "OpenRun Pro 2",
-        "right_tagline": "Puissant. Stable.\nPour chaque pas.",
-        "min_height_desktop": 300,
-        "min_height_mobile": 300,
-        "slant": 7,
-        "slant_mobile": 18,
-        "scrim_opacity": 60,
-        "color_panel_bg": "#12161a",
-        "color_panel_text": "#ffffff",
-        "color_accent": "#f4610f",
-        "color_media_text": "#ffffff"
       }
     },
     "section_x8mrnx": {
@@ -582,8 +582,8 @@
   "order": [
     "hero_1_PmybJK",
     "product_list_themegen",
-    "17877662112fe23663",
     "hero_2_LNtRLF",
+    "17877662112fe23663",
     "section_x8mrnx",
     "hero_3_MLwCj6"
   ]
