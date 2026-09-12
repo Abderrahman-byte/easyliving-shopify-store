@@ -139,6 +139,20 @@
     display: block;
   }
 
+  {%- comment -%}
+    Emplacement vide affiché seulement dans l'éditeur de thème (voir plus bas).
+  {%- endcomment -%}
+  #shokz-hero3-{{ uid }} .sh3__placeholder {
+    display: grid;
+    justify-items: center;
+    text-align: center;
+    gap: 0.35rem;
+    padding: 0.9rem 1rem;
+    border: 1px dashed currentColor;
+    border-radius: 12px;
+    opacity: 0.75;
+  }
+
   #shokz-hero3-{{ uid }} .sh3__product-name {
     font-weight: 700;
     text-transform: uppercase;
@@ -339,6 +353,17 @@
             endif
           -%}
 
+          {%- comment -%}
+            Un réglage « produit » ne se résout qu'à un produit ACTIF et publié
+            sur la Boutique en ligne. Repassé en brouillon, il vaut nil : la
+            carte est sautée, la rangée se vide et la section perd la hauteur de
+            toute une ligne — sans la moindre erreur nulle part.
+
+            Côté client on garde ce comportement : mieux vaut ne rien montrer
+            que mettre en avant un produit inachetable. Mais dans l'éditeur de
+            thème on affiche l'emplacement vide, pour que la cause saute aux
+            yeux au lieu de se traduire par « la section a rétréci ».
+          {%- endcomment -%}
           {%- if prod != blank -%}
             <li class="sh3__product">
               <a href="{{ prod.url }}">
@@ -362,6 +387,16 @@
                   <span class="sh3__product-tagline">{{ tagline | escape }}</span>
                 {%- endif -%}
               </a>
+            </li>
+          {%- elsif request.design_mode and label != blank -%}
+            <li class="sh3__product">
+              <div class="sh3__placeholder">
+                <span class="sh3__product-name">{{ label | escape }}</span>
+                <span class="sh3__product-tagline">
+                  Produit indisponible : brouillon, ou retiré de la Boutique en
+                  ligne. La carte ne s'affiche pas sur le site.
+                </span>
+              </div>
             </li>
           {%- endif -%}
         {%- endfor -%}
