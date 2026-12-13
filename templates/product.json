@@ -250,7 +250,7 @@
               "settings": {
                 "icon_1": "truck",
                 "title_1": "Livraison gratuite",
-                "text_1": "Partout au Maroc, sous 5 à 8 jours",
+                "text_1": "Casablanca : le jour même. Ailleurs : 3 à 5 jours ouvrés",
                 "icon_2": "shield",
                 "title_2": "Garantie 2 ans",
                 "text_2": "Produit Shokz d’origine, scellé",
@@ -258,7 +258,7 @@
                 "title_3": "Paiement à la livraison",
                 "text_3": "−5 % par virement bancaire",
                 "icon_4": "return",
-                "title_4": "Retour sous 30 jours",
+                "title_4": "Retour sous 7 jours",
                 "text_4": "Produit non utilisé, emballage complet"
               },
               "blocks": {}
@@ -341,7 +341,7 @@
           "type": "faq",
           "settings": {
             "question": "Quel est le délai de livraison au Maroc ?",
-            "answer": "<p>Nous livrons partout au Maroc. Le paiement à la livraison est disponible, et une remise de 5 % s’applique en cas de paiement par virement bancaire.</p>"
+            "answer": "<p>La livraison est gratuite partout au Maroc : le jour même à Casablanca, sous 3 à 5 jours ouvrés dans les autres villes. Le paiement à la livraison est disponible, et une remise de 5 % s’applique en cas de paiement par virement bancaire.</p>"
           }
         },
         "faq_authenticite": {
@@ -355,7 +355,7 @@
           "type": "faq",
           "settings": {
             "question": "Puis-je retourner le produit s’il ne me convient pas ?",
-            "answer": "<p>Vous disposez de 30 jours après réception pour demander un retour, à condition que le produit soit non utilisé et dans son emballage d’origine complet. Contactez-nous avant tout renvoi.</p>"
+            "answer": "<p>Vous disposez de 7 jours après réception pour demander un retour, à condition que le produit soit non utilisé et dans son emballage d’origine complet. Contactez-nous avant tout renvoi.</p>"
           }
         },
         "faq_conduction": {
