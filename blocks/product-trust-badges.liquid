@@ -1,0 +1,81 @@
+{%- comment -%}
+  Cartes de réassurance sous le bouton d'achat (EasyLiving Maroc).
+
+  Jusqu'à quatre engagements : icône, titre, précision. Les textes sont saisis
+  dans l'éditeur de thème — ils engagent la boutique et doivent rester
+  conformes aux conditions réelles (livraison, garantie, retours).
+{%- endcomment -%}
+<ul class="trust-badges" {{ block.shopify_attributes }}>
+  {%- for i in (1..4) -%}
+    {%- liquid
+      assign t_key = 'title_' | append: i
+      assign s_key = 'text_' | append: i
+      assign i_key = 'icon_' | append: i
+      assign t = block.settings[t_key]
+      assign icon = block.settings[i_key]
+    -%}
+    {%- if t != blank -%}
+      <li class="trust-badges__item">
+        <svg class="trust-badges__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+          {%- case icon -%}
+            {%- when 'truck' -%}<path d="M3 6h11v10H3zM14 10h4l3 3v3h-7zM7 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4zM17.5 19a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/>
+            {%- when 'shield' -%}<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6zM8.5 12l2.5 2.5 4.5-5"/>
+            {%- when 'cash' -%}<path d="M3 7h18v10H3zM12 14.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5zM6 10v4M18 10v4"/>
+            {%- when 'return' -%}<path d="M4 9h11a5 5 0 0 1 0 10H8M4 9l4-4M4 9l4 4"/>
+            {%- when 'tag' -%}<path d="M3 12V4h8l10 10-8 8zM7.5 8.5h.01"/>
+            {%- else -%}<path d="M5 12.5l4.5 4.5L19 7.5"/>
+          {%- endcase -%}
+        </svg>
+        <span class="trust-badges__text">
+          <strong>{{ t | escape }}</strong>
+          {%- if block.settings[s_key] != blank -%}<span>{{ block.settings[s_key] | escape }}</span>{%- endif -%}
+        </span>
+      </li>
+    {%- endif -%}
+  {%- endfor -%}
+</ul>
+{% stylesheet %}
+  .trust-badges {
+    display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem;
+    width: 100%; margin: 0; padding: 0; list-style: none;
+  }
+  .trust-badges__item {
+    display: flex; align-items: flex-start; gap: 0.65rem;
+    padding: 0.8rem 0.85rem; border-radius: 12px;
+    background: rgb(var(--color-foreground-rgb) / 0.04);
+  }
+  .trust-badges__icon {
+    flex: 0 0 auto; width: 1.5rem; height: 1.5rem;
+    fill: none; stroke: #00554c; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round;
+  }
+  .trust-badges__text { display: flex; flex-direction: column; gap: 0.1rem; font-size: 0.8rem; line-height: 1.35; }
+  .trust-badges__text strong { font-size: 0.88rem; font-weight: 700; }
+  .trust-badges__text span { opacity: 0.75; }
+  @media (max-width: 360px) { .trust-badges { grid-template-columns: 1fr; } }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Cartes de réassurance",
+  "tag": null,
+  "settings": [
+    { "type": "header", "content": "Carte 1" },
+    { "type": "select", "id": "icon_1", "label": "Icône", "default": "truck", "options": [{ "value": "truck", "label": "Livraison" }, { "value": "shield", "label": "Garantie" }, { "value": "cash", "label": "Paiement" }, { "value": "return", "label": "Retour" }, { "value": "tag", "label": "Remise" }, { "value": "check", "label": "Coche" }] },
+    { "type": "text", "id": "title_1", "label": "Titre", "default": "Livraison gratuite" },
+    { "type": "text", "id": "text_1", "label": "Précision", "default": "Partout au Maroc, sous 5 à 8 jours" },
+    { "type": "header", "content": "Carte 2" },
+    { "type": "select", "id": "icon_2", "label": "Icône", "default": "shield", "options": [{ "value": "truck", "label": "Livraison" }, { "value": "shield", "label": "Garantie" }, { "value": "cash", "label": "Paiement" }, { "value": "return", "label": "Retour" }, { "value": "tag", "label": "Remise" }, { "value": "check", "label": "Coche" }] },
+    { "type": "text", "id": "title_2", "label": "Titre", "default": "Garantie 2 ans" },
+    { "type": "text", "id": "text_2", "label": "Précision", "default": "Produit Shokz d’origine, scellé" },
+    { "type": "header", "content": "Carte 3" },
+    { "type": "select", "id": "icon_3", "label": "Icône", "default": "cash", "options": [{ "value": "truck", "label": "Livraison" }, { "value": "shield", "label": "Garantie" }, { "value": "cash", "label": "Paiement" }, { "value": "return", "label": "Retour" }, { "value": "tag", "label": "Remise" }, { "value": "check", "label": "Coche" }] },
+    { "type": "text", "id": "title_3", "label": "Titre", "default": "Paiement à la livraison" },
+    { "type": "text", "id": "text_3", "label": "Précision", "default": "−5 % par virement bancaire" },
+    { "type": "header", "content": "Carte 4" },
+    { "type": "select", "id": "icon_4", "label": "Icône", "default": "return", "options": [{ "value": "truck", "label": "Livraison" }, { "value": "shield", "label": "Garantie" }, { "value": "cash", "label": "Paiement" }, { "value": "return", "label": "Retour" }, { "value": "tag", "label": "Remise" }, { "value": "check", "label": "Coche" }] },
+    { "type": "text", "id": "title_4", "label": "Titre", "default": "Retour sous 30 jours" },
+    { "type": "text", "id": "text_4", "label": "Précision", "default": "Produit non utilisé, emballage complet" }
+  ],
+  "presets": [{ "name": "Cartes de réassurance" }]
+}
+{% endschema %}

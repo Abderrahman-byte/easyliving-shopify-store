@@ -162,11 +162,20 @@
                     "padding-inline-end": 0
                   },
                   "blocks": {}
+                },
+                "discount_badge_el": {
+                  "type": "product-discount-badge",
+                  "settings": {
+                    "show_saving": true,
+                    "saving_label": "Vous économisez"
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
                 "text_xrnftG",
-                "price_tVjtKg"
+                "price_tVjtKg",
+                "discount_badge_el"
               ]
             },
             "divider_VJhene": {
@@ -229,39 +238,39 @@
               },
               "block_order": []
             },
-            "text_aEtTtq": {
-              "type": "text",
-              "name": "Product description",
+            "summary_el": {
+              "type": "product-summary",
               "settings": {
-                "text": "{{ closest.product.description }}",
-                "width": "100%",
-                "max_width": "normal",
-                "alignment": "left",
-                "type_preset": "rte",
-                "font": "var(--font-primary--family)",
-                "font_size": "",
-                "line_height": "normal",
-                "letter_spacing": "normal",
-                "case": "none",
-                "wrap": "pretty",
-                "color": "",
-                "background": false,
-                "background_color": "#00000026",
-                "corner_radius": 0,
-                "padding-block-start": 0,
-                "padding-block-end": 0,
-                "padding-inline-start": 0,
-                "padding-inline-end": 0
+                "link_label": "Voir la description complète"
+              },
+              "blocks": {}
+            },
+            "trust_badges_el": {
+              "type": "product-trust-badges",
+              "settings": {
+                "icon_1": "truck",
+                "title_1": "Livraison gratuite",
+                "text_1": "Partout au Maroc, sous 5 à 8 jours",
+                "icon_2": "shield",
+                "title_2": "Garantie 2 ans",
+                "text_2": "Produit Shokz d’origine, scellé",
+                "icon_3": "cash",
+                "title_3": "Paiement à la livraison",
+                "text_3": "−5 % par virement bancaire",
+                "icon_4": "return",
+                "title_4": "Retour sous 30 jours",
+                "text_4": "Produit non utilisé, emballage complet"
               },
               "blocks": {}
             }
           },
           "block_order": [
             "group_icgrde",
+            "summary_el",
             "divider_VJhene",
             "variant_picker_R3rGDr",
             "buy_buttons_eYQEYi",
-            "text_aEtTtq"
+            "trust_badges_el"
           ]
         }
       },
@@ -512,10 +521,15 @@
         "padding-block-start": 48,
         "padding-block-end": 48
       }
+    },
+    "product_description": {
+      "type": "product-description",
+      "settings": {}
     }
   },
   "order": [
     "main",
+    "product_description",
     "178662173929ab0a85",
     "product_faq_seo",
     "product_recommendations_qggXJq"

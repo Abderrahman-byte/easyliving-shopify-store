@@ -1,0 +1,40 @@
+{%- comment -%}
+  Pastille « −X % » de la page produit (EasyLiving Maroc).
+
+  Calculée sur la variante sélectionnée, à partir du prix barré : elle ne
+  s'affiche que si un prix barré supérieur au prix est saisi dans l'admin.
+  Le pourcentage ne peut donc pas diverger du prix réellement facturé.
+{%- endcomment -%}
+{%- liquid
+  assign v = closest.product.selected_or_first_available_variant
+  assign saved = v.compare_at_price | minus: v.price
+-%}
+{%- if v.compare_at_price > v.price -%}
+  {%- assign pct = saved | times: 100.0 | divided_by: v.compare_at_price | round -%}
+  <div class="product-discount" {{ block.shopify_attributes }}>
+    <span class="product-discount__pct">−{{ pct }} %</span>
+    {%- if block.settings.show_saving -%}
+      <span class="product-discount__saving">{{ block.settings.saving_label | escape }} {{ saved | money }}</span>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+{% stylesheet %}
+  .product-discount { display: flex; flex-wrap: wrap; align-items: center; gap: 0.6rem; }
+  .product-discount__pct {
+    padding: 0.25rem 0.6rem; border-radius: 6px;
+    background: #c8102e; color: #fff; font-weight: 700; font-size: 0.9rem; line-height: 1.3;
+  }
+  .product-discount__saving { font-size: 0.9rem; font-weight: 600; color: #c8102e; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Pastille de remise",
+  "tag": null,
+  "settings": [
+    { "type": "checkbox", "id": "show_saving", "label": "Afficher le montant économisé", "default": true },
+    { "type": "text", "id": "saving_label", "label": "Libellé", "default": "Vous économisez" }
+  ],
+  "presets": [{ "name": "Pastille de remise" }]
+}
+{% endschema %}

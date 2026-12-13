@@ -1,0 +1,42 @@
+{%- comment -%}
+  Résumé du produit dans la colonne d'achat (EasyLiving Maroc).
+
+  Affiche la « description courte » (métachamp custom.short_description) au
+  lieu de la description complète, qui a sa propre section sous la zone
+  d'achat. Sans métachamp (packs), reprend le début de la description.
+{%- endcomment -%}
+{%- liquid
+  assign p = closest.product
+  assign short = p.metafields.custom.short_description.value | strip
+  if short == blank
+    assign short = p.description | split: '<h2' | first | strip_html | strip | truncatewords: 45
+  endif
+  assign paragraphs = short | newline_to_br | split: '<br />'
+-%}
+{%- if short != blank -%}
+  <div class="product-summary" {{ block.shopify_attributes }}>
+    {%- for para in paragraphs -%}
+      {%- assign line = para | strip -%}
+      {%- if line != blank -%}<p>{{ line | escape }}</p>{%- endif -%}
+    {%- endfor -%}
+    {%- if block.settings.link_label != blank -%}
+      <a class="product-summary__more" href="#description">{{ block.settings.link_label | escape }} <span aria-hidden="true">↓</span></a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+{% stylesheet %}
+  .product-summary { width: 100%; font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
+  .product-summary p { margin: 0 0 0.75em; opacity: 0.85; }
+  .product-summary__more { display: inline-block; font-weight: 600; color: inherit; text-underline-offset: 3px; }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "Résumé produit",
+  "tag": null,
+  "settings": [
+    { "type": "text", "id": "link_label", "label": "Lien vers la description", "default": "Voir la description complète" }
+  ],
+  "presets": [{ "name": "Résumé produit" }]
+}
+{% endschema %}
