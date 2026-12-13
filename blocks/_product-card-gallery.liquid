@@ -25,22 +25,6 @@
           {%- endif -%}
         </div>
       {%- endif -%}
-
-      {%- comment -%}
-        Pastille « offre quantité ». Pumper ne pose son widget que sur la page
-        produit : son extension n'expose aucun emplacement pour les grilles, et
-        les données de l'offre vivent dans une métadonnée réservée à
-        l'application, illisible depuis le thème. Ce texte est donc saisi dans
-        Thème → Pastilles, et doit être retouché si l'offre change.
-
-        Masquée si le produit est épuisé : annoncer une remise sur quantité
-        au-dessus d'un « Épuisé » serait absurde.
-      {%- endcomment -%}
-      {%- if settings.badge_volume_text != blank and product.available -%}
-        <div class="product-badges__badge product-badges__badge--rectangle color-{{ settings.badge_volume_color_scheme }}">
-          {{- settings.badge_volume_text -}}
-        </div>
-      {%- endif -%}
     </div>
     {%  if settings.quick_add or settings.mobile_quick_add %}
       {% render 'quick-add', product: product, section_id: section.id %}

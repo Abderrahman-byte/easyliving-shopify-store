@@ -11,13 +11,6 @@
 
     position: absolute;
     z-index: var(--layer-flat);
-
-    /* Une carte peut porter deux pastilles (solde ou épuisé, puis offre
-       quantité) : sans cette pile elles se chevauchent. */
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: var(--padding-xs);
   }
 
   .product-badges--bottom-left {
@@ -33,7 +26,6 @@
   .product-badges--top-right {
     top: calc(var(--badge-inset) + var(--padding-block-start));
     right: calc(var(--badge-inset) + var(--padding-inline-start));
-    align-items: flex-end;
   }
 
   .product-badges__badge {

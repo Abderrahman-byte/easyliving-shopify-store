@@ -1547,24 +1547,6 @@
       },
       {
         "type": "header",
-        "content": "Offre quantité",
-        "info": "Pastille affichée sur chaque fiche produit des grilles (accueil, collections). Pumper n'affiche son widget que sur la page produit : ce texte est saisi ici, il ne suit pas automatiquement l'offre configurée dans l'application."
-      },
-      {
-        "type": "text",
-        "id": "badge_volume_text",
-        "label": "Texte de la pastille",
-        "info": "Laisser vide pour ne rien afficher.",
-        "default": ""
-      },
-      {
-        "type": "color_scheme",
-        "id": "badge_volume_color_scheme",
-        "label": "Jeu de couleurs de la pastille",
-        "default": "scheme-2"
-      },
-      {
-        "type": "header",
         "content": "t:names.typography"
       },
       {
