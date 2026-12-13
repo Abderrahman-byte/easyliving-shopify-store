@@ -27,6 +27,12 @@
 {% stylesheet %}
   .product-summary { width: 100%; font-size: 0.95rem; line-height: 1.6; text-wrap: pretty; }
   .product-summary p { margin: 0 0 0.75em; opacity: 0.85; }
+  /* Mobile : un seul paragraphe, pour que le bouton d'achat remonte vers le
+     haut de l'écran. Le texte complet reste dans la section Description. */
+  @media (max-width: 749px) {
+    .product-summary p:nth-of-type(n + 2) { display: none; }
+    .product-summary p { margin-block-end: 0.5em; }
+  }
   .product-summary__more { display: inline-block; font-weight: 600; color: inherit; text-underline-offset: 3px; }
 {% endstylesheet %}
 

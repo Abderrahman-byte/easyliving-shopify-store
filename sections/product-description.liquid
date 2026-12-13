@@ -86,6 +86,11 @@
     line-height: 1.6;
   }
   #pd-{{ section.id }} ul { list-style: none; margin: 0; padding: 0; }
+  #pd-{{ section.id }} .pd__anchor { display: block; scroll-margin-top: 5rem; }
+  @media (max-width: 749px) {
+    #pd-{{ section.id }} { padding-inline: var(--page-margin, 16px); padding-block: 1.5rem 2rem; }
+    #pd-{{ section.id }} .pd__sec { margin-block-start: 1.75rem; }
+  }
   #pd-{{ section.id }} .pd__eyebrow {
     margin: 0 0 0.4rem;
     font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase;
@@ -127,10 +132,17 @@
     background: var(--pd-accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 12.5l4 4 8-9'/%3E%3C/svg%3E") center / 0.8rem no-repeat;
   }
 
+  /* Mobile : neuf cartes empilées font défiler trop longtemps. Les points
+     forts deviennent une liste à coches dans un seul encadré. */
   @media (max-width: 600px) {
-    #pd-{{ section.id }} .pd__sec--highlights ul { gap: 0.5rem; }
-    #pd-{{ section.id }} .pd__sec--highlights li { padding-block: 0.7rem; }
-    #pd-{{ section.id }} .pd__sec--highlights li::before { top: 0.75rem; }
+    #pd-{{ section.id }} .pd__sec--highlights ul {
+      display: block; padding: 0.35rem 1rem; background: var(--pd-surface); border-radius: 12px;
+    }
+    #pd-{{ section.id }} .pd__sec--highlights li {
+      padding: 0.6rem 0 0.6rem 1.9rem; background: none; border-radius: 0;
+    }
+    #pd-{{ section.id }} .pd__sec--highlights li + li { border-block-start: 1px solid var(--pd-line); }
+    #pd-{{ section.id }} .pd__sec--highlights li::before { left: 0; top: 0.7rem; }
   }
 
   /* Caractéristiques à gauche, contenu de la boîte et usages à droite. */
@@ -145,10 +157,11 @@
   #pd-{{ section.id }} th,
   #pd-{{ section.id }} td { padding: 0.75rem 1rem; text-align: start; vertical-align: top; border: 0; line-height: 1.45; }
   #pd-{{ section.id }} th { width: 38%; font-weight: 600; }
-  @media (max-width: 480px) {
-    #pd-{{ section.id }} th, #pd-{{ section.id }} td { display: block; width: auto; }
-    #pd-{{ section.id }} th { padding-block-end: 0; font-size: 0.85em; opacity: 0.7; }
-    #pd-{{ section.id }} td { padding-block-start: 0.15rem; }
+  /* Mobile : le tableau reste sur deux colonnes, plus serré — empiler
+     libellé et valeur doublait sa hauteur. */
+  @media (max-width: 600px) {
+    #pd-{{ section.id }} th, #pd-{{ section.id }} td { padding: 0.6rem 0.75rem; font-size: 0.92em; }
+    #pd-{{ section.id }} th { width: 40%; padding-inline-end: 0.25rem; overflow-wrap: anywhere; }
   }
 
   #pd-{{ section.id }} .pd__card { padding: 1.25rem; border: 1px solid var(--pd-line); border-radius: 12px; }
@@ -185,7 +198,7 @@
 </style>
 
 <section id="pd-{{ section.id }}" class="pd" aria-labelledby="pd-title-{{ section.id }}">
-  <span id="description" aria-hidden="true"></span>
+  <span id="description" class="pd__anchor" aria-hidden="true"></span>
   {%- if s.eyebrow != blank -%}<p class="pd__eyebrow">{{ s.eyebrow | escape }}</p>{%- endif -%}
   <h2 id="pd-title-{{ section.id }}" class="pd__title">{{ s.heading | replace: '[produit]', product.title | escape }}</h2>
   {%- if intro != blank -%}<div class="pd__intro">{{ intro }}</div>{%- endif -%}
