@@ -68,7 +68,7 @@
           <span class="buy-buttons-block__bar">
         {%- endif -%}
         <div
-          class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}"
+          class="product-form-buttons spacing-style{% if block_settings.stacking %} product-form-buttons--stacked{% endif %}{% if block_settings.show_add_to_cart == false %} product-form-buttons--buy-now-only{% endif %}"
           style="{% render 'spacing-style', settings: block_settings %}"
           ref="productFormButtons"
         >
@@ -374,6 +374,13 @@
     {
       "type": "paragraph",
       "content": "t:content.resource_reference_product"
+    },
+    {
+      "type": "checkbox",
+      "id": "show_add_to_cart",
+      "label": "Afficher « Ajouter au panier »",
+      "info": "Décoché : seuls le sélecteur de quantité et « Acheter maintenant » sont affichés. Le bouton réapparaît, désactivé, quand le produit est épuisé.",
+      "default": true
     },
     {
       "type": "checkbox",

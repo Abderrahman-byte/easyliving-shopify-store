@@ -206,6 +206,7 @@
             "buy_buttons_eYQEYi": {
               "type": "buy-buttons",
               "settings": {
+                "show_add_to_cart": false,
                 "stacking": true,
                 "show_pickup_availability": false,
                 "gift_card_form": true,

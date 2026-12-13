@@ -36,6 +36,18 @@
     flex-basis: 51%;
   }
 
+  /* Achat direct seul (réglage « Afficher Ajouter au panier » décoché).
+     Le bouton reste dans le DOM : le formulaire produit en a besoin. Il n'est
+     masqué que s'il est actif — épuisé, il reste visible pour l'annoncer,
+     puisque « Acheter maintenant » disparaît alors. */
+  .product-form-buttons--buy-now-only > span:has(.add-to-cart-button:not(:disabled)) {
+    display: none;
+  }
+
+  .product-form-buttons--buy-now-only > .accelerated-checkout-block {
+    flex-basis: 0;
+  }
+
   .product-form-buttons button {
     width: 100%;
     padding-block: var(--padding-lg);
