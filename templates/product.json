@@ -256,7 +256,7 @@
                 "text_2": "Produit Shokz d’origine, scellé",
                 "icon_3": "cash",
                 "title_3": "Paiement à la livraison",
-                "text_3": "−5 % par virement bancaire",
+                "text_3": "",
                 "icon_4": "return",
                 "title_4": "Retour sous 7 jours",
                 "text_4": "Produit non utilisé, emballage complet"
@@ -341,7 +341,7 @@
           "type": "faq",
           "settings": {
             "question": "Quel est le délai de livraison au Maroc ?",
-            "answer": "<p>La livraison est gratuite partout au Maroc : le jour même à Casablanca, sous 3 à 5 jours ouvrés dans les autres villes. Le paiement à la livraison est disponible, et une remise de 5 % s’applique en cas de paiement par virement bancaire.</p>"
+            "answer": "<p>La livraison est gratuite partout au Maroc : le jour même à Casablanca, sous 3 à 5 jours ouvrés dans les autres villes. Le paiement à la livraison est disponible.</p>"
           }
         },
         "faq_authenticite": {
