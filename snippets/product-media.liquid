@@ -143,6 +143,28 @@
     min-width: 0;
   }
 
+  /* Mobile : galerie carrée (EasyLiving Maroc). Les photos sont en portrait
+     (800 × 984) et repoussaient le titre et le bouton d'achat sous l'écran.
+     Les images sont affichées entières dans le carré — les visuels avec du
+     texte ne sont jamais rognés. Seule la photo principale (fichier
+     « …-vue-principale ») remplit le carré : c'est un produit sur fond
+     blanc, on ne perd que de la marge. La vue agrandie n'est pas concernée. */
+  @media screen and (max-width: 749px) {
+    media-gallery .product-media:not(.dialog-zoomed-gallery *) {
+      --gallery-aspect-ratio: 1;
+    }
+
+    media-gallery .product-media:not(.dialog-zoomed-gallery *) .product-media__image {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    media-gallery .product-media:not(.dialog-zoomed-gallery *) .product-media__image[src*='-vue-principale'] {
+      object-fit: cover;
+    }
+  }
+
   .product-media__image {
     object-position: var(--focal-point, center center);
   }
