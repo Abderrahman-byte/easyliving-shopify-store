@@ -1,0 +1,118 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Bloc : el-brand-link (Easy Living — boutique multi-marques)
+  ---------------------------------------------------------------------------
+  Affiche la marque du produit (logo ou nom) au-dessus du titre, avec un
+  lien vers la page de la marque.
+
+  Convention : la collection de la marque a pour identifiant (handle) le
+  nom du fournisseur (vendor) du produit, en minuscules avec tirets.
+    Fournisseur « Shokz »          → /collections/shokz
+    Fournisseur « Bang & Olufsen » → /collections/bang-olufsen
+  Si la collection n'existe pas, le nom s'affiche sans lien.
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign p = closest.product
+  assign vendor = p.vendor
+  assign brand_handle = vendor | handleize
+  assign brand = collections[brand_handle]
+  assign has_brand = false
+  if brand.id != blank
+    assign has_brand = true
+  endif
+  assign logo = brand.metafields.custom.brand_logo.value
+-%}
+
+{%- if vendor != blank -%}
+  <div class="el-brand-link" {{ block.shopify_attributes }}>
+    {%- if has_brand -%}
+      <a href="{{ brand.url }}" class="el-brand-link__a">
+    {%- endif -%}
+
+    {%- if logo != blank and block.settings.show_logo -%}
+      <img
+        class="el-brand-link__logo"
+        src="{{ logo | image_url: width: 240 }}"
+        srcset="{{ logo | image_url: width: 240 }} 1x, {{ logo | image_url: width: 480 }} 2x"
+        width="{{ logo.width }}"
+        height="{{ logo.height }}"
+        alt="{{ vendor | escape }}"
+      >
+    {%- else -%}
+      <span class="el-brand-link__name">{{ vendor | escape }}</span>
+    {%- endif -%}
+
+    {%- if has_brand and block.settings.show_more -%}
+      <span class="el-brand-link__more">{{ block.settings.more_label | escape }}</span>
+    {%- endif -%}
+
+    {%- if has_brand -%}
+      </a>
+    {%- endif -%}
+  </div>
+{%- endif -%}
+
+{% stylesheet %}
+  .el-brand-link {
+    width: 100%;
+  }
+
+  .el-brand-link__a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    min-height: 32px;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .el-brand-link__logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-height: 24px;
+    max-width: 120px;
+    object-fit: contain;
+  }
+
+  .el-brand-link__name {
+    font-size: 0.8rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  .el-brand-link__more {
+    font-size: 0.82rem;
+    opacity: 0.65;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .el-brand-link__a:hover .el-brand-link__more {
+    opacity: 1;
+  }
+
+  .el-brand-link__a:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "EL — Marque du produit",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Lien vers la collection dont l’identifiant correspond au fournisseur (vendor) du produit. Logo : champ méta custom.brand_logo de cette collection."
+    },
+    { "type": "checkbox", "id": "show_logo", "label": "Afficher le logo s’il existe", "default": true },
+    { "type": "checkbox", "id": "show_more", "label": "Afficher le lien « voir la marque »", "default": true },
+    { "type": "text", "id": "more_label", "label": "Libellé du lien", "default": "Voir tous les produits" }
+  ],
+  "presets": [{ "name": "EL — Marque du produit" }]
+}
+{% endschema %}

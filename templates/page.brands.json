@@ -1,0 +1,32 @@
+/*
+ * ------------------------------------------------------------
+ * IMPORTANT: The contents of this file are auto-generated.
+ *
+ * This file may be updated by the Shopify admin theme editor
+ * or related systems. Please exercise caution as any changes
+ * made to this file may be overwritten.
+ * ------------------------------------------------------------
+ */
+{
+  "sections": {
+    "brands": {
+      "type": "el-brands",
+      "settings": {
+        "heading_tag": "h1",
+        "heading": "Nos marques",
+        "intro": "Des marques premium sélectionnées pour leur qualité, distribuées officiellement au Maroc.",
+        "collections": [],
+        "card_cta": "Découvrir",
+        "link_label": "",
+        "link_url": "",
+        "radius": 14,
+        "color_bg": "#ffffff",
+        "color_text": "#090a11",
+        "color_tile": "#f3f1ec"
+      }
+    }
+  },
+  "order": [
+    "brands"
+  ]
+}

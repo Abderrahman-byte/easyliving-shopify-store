@@ -170,9 +170,19 @@
                     "saving_label": "Vous économisez"
                   },
                   "blocks": {}
+                },
+                "el_brand_link": {
+                  "type": "el-brand-link",
+                  "settings": {
+                    "show_logo": true,
+                    "show_more": false,
+                    "more_label": "Voir tous les produits"
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
+                "el_brand_link",
                 "text_xrnftG",
                 "price_tVjtKg",
                 "discount_badge_el"
@@ -349,7 +359,7 @@
           "type": "faq",
           "settings": {
             "question": "Les produits sont-ils authentiques et garantis ?",
-            "answer": "<p>Oui. Tous nos écouteurs sont des produits Shokz d’origine, livrés scellés avec leur carte de garantie. La garantie officielle est de 2 ans.</p>"
+            "answer": "<p>Oui. Tous nos produits sont 100 % authentiques, livrés neufs et scellés avec leur garantie officielle de la marque.</p>"
           }
         },
         "faq_retour": {
@@ -358,20 +368,12 @@
             "question": "Puis-je retourner le produit s’il ne me convient pas ?",
             "answer": "<p>Vous disposez de 7 jours après réception pour demander un retour, à condition que le produit soit non utilisé et dans son emballage d’origine complet. Contactez-nous avant tout renvoi.</p>"
           }
-        },
-        "faq_conduction": {
-          "type": "faq",
-          "settings": {
-            "question": "Comment fonctionne la conduction osseuse ?",
-            "answer": "<p>Le son est transmis par de légères vibrations à travers les os de la pommette, directement vers l’oreille interne. Vos oreilles restent libres : vous entendez votre musique tout en restant attentif à la circulation et à votre environnement.</p>"
-          }
         }
       },
       "block_order": [
         "faq_livraison",
         "faq_authenticite",
-        "faq_retour",
-        "faq_conduction"
+        "faq_retour"
       ],
       "settings": {
         "heading_tag": "h2",

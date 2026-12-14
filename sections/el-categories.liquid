@@ -1,0 +1,293 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Section : el-categories (Easy Living — boutique multi-marques)
+  ---------------------------------------------------------------------------
+  Tuiles de catégories. Une catégorie = une collection Shopify.
+  On choisit les collections dans le réglage « Catégories » : l'image et le
+  titre viennent de la collection (image de collection, sinon image du
+  premier produit). Rien d'autre à saisir.
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign cats = s.collections
+-%}
+
+<style>
+  #el-cats-{{ uid }} {
+    --elc-text: {{ s.color_text }};
+    --elc-tile: {{ s.color_tile }};
+    background: {{ s.color_bg }};
+    color: var(--elc-text);
+    padding-block: clamp(2.5rem, 5vw, 4.5rem);
+  }
+
+  #el-cats-{{ uid }} .elc__in {
+    max-width: var(--page-content-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 16px);
+  }
+
+  #el-cats-{{ uid }} .elc__head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-block-end: clamp(1.25rem, 2.5vw, 2rem);
+  }
+
+  #el-cats-{{ uid }} .elc__title {
+    margin: 0;
+    font-family: var(--font-heading--family, inherit);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2.4vw, 2rem);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+    color: inherit;
+  }
+
+  #el-cats-{{ uid }} .elc__all {
+    flex: none;
+    color: inherit;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  #el-cats-{{ uid }} .elc__grid {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat({{ s.columns_desktop }}, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
+
+  #el-cats-{{ uid }} .elc__tile {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+    color: inherit;
+    text-decoration: none;
+  }
+
+  #el-cats-{{ uid }} .elc__media {
+    aspect-ratio: {{ s.ratio }};
+    overflow: hidden;
+    border-radius: {{ s.radius }}px;
+    background: var(--elc-tile);
+  }
+
+  #el-cats-{{ uid }} .elc__media img {
+    width: 100%;
+    height: 100%;
+    object-fit: {{ s.image_fit }};
+    transition: transform 0.45s ease;
+  }
+
+  #el-cats-{{ uid }} .elc__tile:hover .elc__media img { transform: scale(1.04); }
+
+  #el-cats-{{ uid }} .elc__name {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+    font-size: clamp(0.95rem, 1.1vw, 1.08rem);
+    font-weight: 600;
+    line-height: 1.3;
+  }
+
+  #el-cats-{{ uid }} .elc__name svg {
+    flex: none;
+    width: 18px;
+    height: 18px;
+    stroke: currentColor;
+    fill: none;
+    stroke-width: 1.6;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    transition: transform 0.25s ease;
+  }
+
+  #el-cats-{{ uid }} .elc__tile:hover .elc__name svg { transform: translateX(3px); }
+
+  #el-cats-{{ uid }} .elc__tile:focus-visible {
+    outline: 2px solid var(--elc-text);
+    outline-offset: 4px;
+    border-radius: {{ s.radius }}px;
+  }
+
+  #el-cats-{{ uid }} .elc__empty {
+    margin: 0;
+    padding: 2rem;
+    border: 1px dashed currentColor;
+    border-radius: {{ s.radius }}px;
+    opacity: 0.6;
+    text-align: center;
+  }
+
+  @media screen and (max-width: 989px) {
+    #el-cats-{{ uid }} .elc__grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+
+  /* Mobile : une rangée compacte qui défile au doigt (la tuile suivante dépasse). */
+  @media screen and (max-width: 749px) {
+    #el-cats-{{ uid }} { padding-block: 1.75rem; }
+
+    #el-cats-{{ uid }} .elc__grid {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-padding-inline: var(--page-margin, 16px);
+      margin-inline: calc(var(--page-margin, 16px) * -1);
+      padding-inline: var(--page-margin, 16px);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #el-cats-{{ uid }} .elc__grid::-webkit-scrollbar { display: none; }
+
+    #el-cats-{{ uid }} .elc__grid > li {
+      flex: 0 0 38%;
+      scroll-snap-align: start;
+    }
+
+    #el-cats-{{ uid }} .elc__media { aspect-ratio: 1 / 1; }
+    #el-cats-{{ uid }} .elc__tile { gap: 0.5rem; }
+    #el-cats-{{ uid }} .elc__name { font-size: 0.9rem; }
+    #el-cats-{{ uid }} .elc__name svg { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #el-cats-{{ uid }} .elc__media img,
+    #el-cats-{{ uid }} .elc__name svg { transition: none; }
+    #el-cats-{{ uid }} .elc__tile:hover .elc__media img,
+    #el-cats-{{ uid }} .elc__tile:hover .elc__name svg { transform: none; }
+  }
+</style>
+
+<section id="el-cats-{{ uid }}" class="el-categories" aria-labelledby="el-cats-title-{{ uid }}">
+  <div class="elc__in">
+    <div class="elc__head">
+      <h2 class="elc__title" id="el-cats-title-{{ uid }}">{{ s.heading | escape }}</h2>
+      {%- if s.link_label != blank -%}
+        <a class="elc__all" href="{{ s.link_url | default: routes.collections_url }}">{{ s.link_label | escape }}</a>
+      {%- endif -%}
+    </div>
+
+    {%- if cats.count > 0 -%}
+      <ul class="elc__grid">
+        {%- for cat in cats -%}
+          {%- liquid
+            assign cat_img = cat.image
+            if cat_img == blank
+              assign cat_img = cat.products.first.featured_image
+            endif
+          -%}
+          <li>
+            <a class="elc__tile" href="{{ cat.url }}">
+              <div class="elc__media">
+                {%- if cat_img != blank -%}
+                  <img
+                    src="{{ cat_img | image_url: width: 600 }}"
+                    srcset="
+                      {{ cat_img | image_url: width: 400 }} 400w,
+                      {{ cat_img | image_url: width: 600 }} 600w,
+                      {{ cat_img | image_url: width: 900 }} 900w
+                    "
+                    sizes="(max-width: 749px) 40vw, (max-width: 989px) 33vw, {{ 100 | divided_by: s.columns_desktop }}vw"
+                    width="{{ cat_img.width }}"
+                    height="{{ cat_img.height }}"
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                  >
+                {%- endif -%}
+              </div>
+              <span class="elc__name">
+                {{ cat.title | escape }}
+                <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+              </span>
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- elsif request.design_mode -%}
+      <p class="elc__empty">Choisissez les collections à afficher dans le réglage « Catégories ».</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EL — Catégories",
+  "tag": "section",
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Une catégorie = une collection. L’image et le titre viennent de la collection."
+    },
+    { "type": "text", "id": "heading", "label": "Titre", "default": "Parcourir par catégorie" },
+    { "type": "collection_list", "id": "collections", "label": "Catégories", "limit": 12 },
+    { "type": "text", "id": "link_label", "label": "Lien « tout voir » — libellé", "default": "Tout voir" },
+    {
+      "type": "url",
+      "id": "link_url",
+      "label": "Lien « tout voir » — destination",
+      "info": "Vide = liste de toutes les collections."
+    },
+    { "type": "header", "content": "Mise en page" },
+    {
+      "type": "range",
+      "id": "columns_desktop",
+      "label": "Colonnes — bureau",
+      "min": 3,
+      "max": 6,
+      "step": 1,
+      "default": 4
+    },
+    {
+      "type": "select",
+      "id": "ratio",
+      "label": "Format des images",
+      "options": [
+        { "value": "1 / 1", "label": "Carré" },
+        { "value": "4 / 5", "label": "Portrait" },
+        { "value": "4 / 3", "label": "Paysage" }
+      ],
+      "default": "4 / 5"
+    },
+    {
+      "type": "select",
+      "id": "image_fit",
+      "label": "Ajustement des images",
+      "info": "« Contenir » convient aux photos produit détourées.",
+      "options": [
+        { "value": "cover", "label": "Remplir" },
+        { "value": "contain", "label": "Contenir" }
+      ],
+      "default": "cover"
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Arrondi",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 12
+    },
+    { "type": "header", "content": "Couleurs" },
+    { "type": "color", "id": "color_bg", "label": "Fond", "default": "#ffffff" },
+    { "type": "color", "id": "color_text", "label": "Texte", "default": "#090a11" },
+    { "type": "color", "id": "color_tile", "label": "Fond des tuiles", "default": "#f3f1ec" }
+  ],
+  "presets": [{ "name": "EL — Catégories" }]
+}
+{% endschema %}

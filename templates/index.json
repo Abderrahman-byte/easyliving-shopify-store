@@ -9,48 +9,49 @@
  */
 {
   "sections": {
-    "hero_1_PmybJK": {
-      "type": "hero-1",
-      "name": "Hero Shokz",
+    "hero": {
+      "type": "el-hero",
       "settings": {
-        "image_desktop": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_07_58_38_PM.png",
-        "image_mobile": "shopify://shop_images/images_1.jpg",
-        "image_alt": "Coureuse portant un casque à conduction osseuse Shokz en montagne",
+        "image_desktop": "",
+        "image_alt": "",
         "focal_desktop": "right center",
-        "focal_mobile": "right center",
-        "logo": "shopify://shop_images/0x0-removebg-preview_1.png",
-        "logo_alt": "Shokz",
+        "focal_mobile": "center top",
         "heading_tag": "h1",
-        "heading_line_1": "Écouteurs Shokz à conduction",
-        "heading_line_2": "osseuse au Maroc",
-        "subheading": "<p>Écoutez votre musique. Restez attentif à votre environnement. Où que vous soyez, quoi que vous fassiez.</p>",
-        "feature_1": "Conception Open-Ear",
-        "feature_2": "Résistant à la sueur et à l’eau",
-        "feature_3": "Jusqu’à 12h d’autonomie",
-        "product_1": "shokz-openswim-pro",
-        "product_1_image": "shopify://shop_images/shokz-openswim-pro-rouge-vue-principale__1_-removebg-preview_2_1_1.png",
-        "product_1_image_alt": "Casque à conduction osseuse Shokz OpenRun Pro 2 noir",
-        "product_1_label": "OpenSwim Pro",
-        "product_1_tagline": "Pour la natation et le multisport",
-        "product_2": "shokz-openrun-pro-2-noir",
-        "product_2_image": "shopify://shop_images/shokz-openrun-pro-2-noir-vue-principale__2_-removebg-preview_3.png",
-        "product_2_image_alt": "Casque à conduction osseuse Shokz OpenRun Pro 2 noir",
-        "product_2_label": "OpenRun Pro 2",
-        "product_2_tagline": "Pour le sport au quotidien",
-        "cta_label": "Découvrir la gamme",
+        "eyebrow": "Easy Living Maroc",
+        "heading": "Le meilleur des marques premium, livré au Maroc",
+        "text": "<p>Une sélection exigeante de produits authentiques, garantis et livrés partout au Maroc.</p>",
+        "cta_label": "Découvrir la boutique",
         "cta_url": "",
-        "show_trust_bar": true,
-        "trust_1": "Garantie officielle",
-        "trust_2": "Livraison rapide partout au Maroc",
-        "trust_3": "Service client à votre écoute",
-        "color_heading": "#111111",
-        "color_heading_soft": "#8b9096",
-        "color_body": "#2f3438",
-        "scrim_color": "#ffffff",
-        "scrim_opacity": 85
+        "cta_2_label": "Nos marques",
+        "cta_2_url": "",
+        "text_position": "left",
+        "min_height_desktop": 560,
+        "min_height_mobile": 520,
+        "color_bg": "#f3f1ec",
+        "color_text": "#090a11",
+        "color_accent": "#00554c",
+        "color_button_text": "#ffffff",
+        "scrim_color": "#f3f1ec",
+        "scrim_opacity": 90
       }
     },
-    "product_list_themegen": {
+    "categories": {
+      "type": "el-categories",
+      "settings": {
+        "heading": "Parcourir par catégorie",
+        "collections": [],
+        "link_label": "Tout voir",
+        "link_url": "",
+        "columns_desktop": 4,
+        "ratio": "4 / 5",
+        "image_fit": "cover",
+        "radius": 12,
+        "color_bg": "#ffffff",
+        "color_text": "#090a11",
+        "color_tile": "#f3f1ec"
+      }
+    },
+    "best_sellers": {
       "type": "product-list",
       "blocks": {
         "group_NrnTgK": {
@@ -97,7 +98,7 @@
               "type": "button",
               "name": "t:names.button",
               "settings": {
-                "label": "Découvrez tous nos modèles",
+                "label": "Voir tous les produits",
                 "link": "shopify://collections/all",
                 "open_in_new_tab": false,
                 "style_class": "button",
@@ -151,13 +152,13 @@
               "type": "_product-list-text",
               "name": "t:names.collection_title",
               "settings": {
-                "text": "<h3>{{ closest.collection.title }}</h3>",
+                "text": "<h2>Meilleures ventes</h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
                 "type_preset": "custom",
                 "font": "var(--font-heading--family)",
-                "font_size": "",
+                "font_size": "clamp(1.35rem, 2.4vw, 2rem)",
                 "line_height": "normal",
                 "letter_spacing": "normal",
                 "case": "none",
@@ -255,13 +256,13 @@
                   "type": "text",
                   "name": "t:names.text",
                   "settings": {
-                    "text": "<h5>{{ closest.product.title }}</h5>",
+                    "text": "<p>{{ closest.product.title }}</p>",
                     "width": "100%",
                     "max_width": "normal",
                     "alignment": "left",
                     "type_preset": "custom",
                     "font": "var(--font-body--family)",
-                    "font_size": "1.5rem",
+                    "font_size": "1rem",
                     "line_height": "normal",
                     "letter_spacing": "normal",
                     "case": "none",
@@ -313,9 +314,36 @@
                     "product_swatches_padding_right": 0
                   },
                   "blocks": {}
+                },
+                "text_vendor": {
+                  "type": "text",
+                  "name": "Marque",
+                  "settings": {
+                    "text": "<p>{{ closest.product.vendor }}</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "0.75rem",
+                    "line_height": "normal",
+                    "letter_spacing": "loose",
+                    "case": "uppercase",
+                    "wrap": "pretty",
+                    "color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
                 }
               },
               "block_order": [
+                "text_vendor",
                 "text_MEKzFi",
                 "price_37riDf",
                 "swatches_87VJC8"
@@ -335,62 +363,450 @@
       "settings": {
         "collection": "frontpage",
         "layout_type": "grid",
-        "carousel_on_mobile": false,
+        "carousel_on_mobile": true,
         "max_products": 8,
         "columns": 4,
         "mobile_columns": "2",
         "mobile_card_size": "60cqw",
-        "columns_gap": 24,
-        "rows_gap": 36,
+        "columns_gap": 16,
+        "rows_gap": 28,
         "icons_style": "arrow",
         "icons_shape": "none",
         "section_width": "page-width",
         "horizontal_alignment": "flex-start",
-        "gap": 28,
+        "gap": 20,
         "color_scheme": "scheme-1",
-        "padding-block-start": 24,
-        "padding-block-end": 24
+        "padding-block-start": 32,
+        "padding-block-end": 32
       }
     },
-    "hero_2_LNtRLF": {
-      "type": "hero-2",
-      "name": "Hero Shokz — 3 panneaux",
+    "banner_1": {
+      "type": "el-banner",
+      "blocks": {
+        "banner_1": {
+          "type": "banner",
+          "settings": {
+            "image_alt": "",
+            "eyebrow": "Nouveauté",
+            "title": "Votre message en une ligne",
+            "text": "Une phrase courte sur l’offre ou le produit.",
+            "button_label": "Découvrir",
+            "link": "",
+            "scrim_opacity": 55,
+            "color_bg": "#00554c",
+            "color_text": "#ffffff",
+            "color_button_bg": "#ffffff",
+            "color_button_text": "#090a11"
+          }
+        }
+      },
+      "block_order": [
+        "banner_1"
+      ],
+      "settings": {
+        "height_desktop": 420,
+        "height_mobile": 400,
+        "radius": 14,
+        "color_bg": "#ffffff",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "brands": {
+      "type": "el-brands",
       "settings": {
         "heading_tag": "h2",
-        "heading": "Conçu pour\nbouger avec vous.",
-        "feature_1_title": "Confort ouvert",
-        "feature_1_text": "Restez attentif à votre environnement",
-        "feature_2_title": "Léger & stable",
-        "feature_2_text": "Confort longue durée",
-        "feature_3_title": "Autonomie longue",
-        "feature_3_text": "Jusqu’à 12h d’écoute",
-        "cta_label": "",
-        "cta_url": "",
-        "logo_alt": "EasyLiving Maroc",
-        "left_product": "shokz-openswim-pro",
-        "left_image": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_56_24_PM.png",
-        "left_image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_59_54_PM.png",
-        "left_image_alt": "Nageur portant un casque à conduction osseuse Shokz OpenSwim Pro",
-        "left_title": "OpenSwim Pro",
-        "left_tagline": "Étanche. Fiable.\nRepoussez vos limites.",
-        "right_product": "shokz-openrun-pro-2-noir",
-        "right_image": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_08_57_04_PM.png",
-        "right_image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_09_00_21_PM.png",
-        "right_image_alt": "Homme en ville portant un casque à conduction osseuse Shokz OpenRun Pro 2",
-        "right_title": "OpenRun Pro 2",
-        "right_tagline": "Puissant. Stable.\nPour chaque pas.",
-        "min_height_desktop": 300,
-        "min_height_mobile": 300,
-        "slant": 7,
-        "slant_mobile": 18,
-        "scrim_opacity": 60,
-        "color_panel_bg": "#12161a",
-        "color_panel_text": "#ffffff",
-        "color_accent": "#f4610f",
-        "color_media_text": "#ffffff"
+        "heading": "Nos marques",
+        "intro": "",
+        "collections": [],
+        "card_cta": "Découvrir",
+        "link_label": "",
+        "link_url": "",
+        "radius": 14,
+        "color_bg": "#ffffff",
+        "color_text": "#090a11",
+        "color_tile": "#f3f1ec"
       }
     },
-    "17877662112fe23663": {
+    "new_arrivals": {
+      "type": "product-list",
+      "blocks": {
+        "group_NrnTgK": {
+          "type": "group",
+          "name": "t:names.group",
+          "settings": {
+            "content_direction": "column",
+            "vertical_on_mobile": true,
+            "horizontal_alignment": "flex-start",
+            "vertical_alignment": "center",
+            "align_baseline": false,
+            "horizontal_alignment_flex_direction_column": "center",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "toggle_overlay": false,
+            "overlay_color": "#00000026",
+            "overlay_style": "solid",
+            "gradient_direction": "to top",
+            "link": "",
+            "open_in_new_tab": false,
+            "placeholder": "",
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "button_baaNmY": {
+              "type": "button",
+              "name": "t:names.button",
+              "settings": {
+                "label": "Voir les nouveautés",
+                "link": "shopify://collections/all",
+                "open_in_new_tab": false,
+                "style_class": "button",
+                "width": "fit-content",
+                "custom_width": 100,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 100
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "button_baaNmY"
+          ]
+        },
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "flex-end",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 12,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_list_text_Bd9pVh": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h2>Nouveautés</h2>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-heading--family)",
+                "font_size": "clamp(1.35rem, 2.4vw, 2rem)",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_Bd9pVh"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 8,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 0,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_PhczVC": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "group_McqFAT": {
+              "type": "_product-card-group",
+              "name": "t:names.group",
+              "settings": {
+                "content_direction": "column",
+                "vertical_on_mobile": true,
+                "horizontal_alignment": "flex-start",
+                "vertical_alignment": "center",
+                "align_baseline": false,
+                "horizontal_alignment_flex_direction_column": "flex-start",
+                "vertical_alignment_flex_direction_column": "center",
+                "gap": 4,
+                "width": "fill",
+                "custom_width": 100,
+                "width_mobile": "fill",
+                "custom_width_mobile": 100,
+                "height": "fit",
+                "custom_height": 100,
+                "inherit_color_scheme": true,
+                "color_scheme": "",
+                "background_media": "none",
+                "video_position": "cover",
+                "background_image_position": "cover",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "toggle_overlay": false,
+                "overlay_color": "#00000026",
+                "overlay_style": "solid",
+                "gradient_direction": "to top",
+                "link": "",
+                "open_in_new_tab": false,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {
+                "text_MEKzFi": {
+                  "type": "text",
+                  "name": "t:names.text",
+                  "settings": {
+                    "text": "<p>{{ closest.product.title }}</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "wrap": "pretty",
+                    "color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "price_37riDf": {
+                  "type": "price",
+                  "name": "t:names.product_price",
+                  "settings": {
+                    "show_sale_price_first": true,
+                    "show_installments": false,
+                    "show_tax_info": false,
+                    "type_preset": "paragraph",
+                    "width": "100%",
+                    "alignment": "left",
+                    "font": "var(--font-body--family)",
+                    "font_size": "1rem",
+                    "line_height": "normal",
+                    "letter_spacing": "normal",
+                    "case": "none",
+                    "color": "var(--color-foreground)",
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                },
+                "swatches_87VJC8": {
+                  "type": "swatches",
+                  "name": "t:names.swatches",
+                  "settings": {
+                    "product_swatches_alignment": "flex-start",
+                    "product_swatches_alignment_mobile": "flex-start",
+                    "hide_padding": false,
+                    "product_swatches_padding_top": 4,
+                    "product_swatches_padding_bottom": 0,
+                    "product_swatches_padding_left": 0,
+                    "product_swatches_padding_right": 0
+                  },
+                  "blocks": {}
+                },
+                "text_vendor": {
+                  "type": "text",
+                  "name": "Marque",
+                  "settings": {
+                    "text": "<p>{{ closest.product.vendor }}</p>",
+                    "width": "100%",
+                    "max_width": "normal",
+                    "alignment": "left",
+                    "type_preset": "custom",
+                    "font": "var(--font-body--family)",
+                    "font_size": "0.75rem",
+                    "line_height": "normal",
+                    "letter_spacing": "loose",
+                    "case": "uppercase",
+                    "wrap": "pretty",
+                    "color": "",
+                    "background": false,
+                    "background_color": "#00000026",
+                    "corner_radius": 0,
+                    "padding-block-start": 0,
+                    "padding-block-end": 0,
+                    "padding-inline-start": 0,
+                    "padding-inline-end": 0
+                  },
+                  "blocks": {}
+                }
+              },
+              "block_order": [
+                "text_vendor",
+                "text_MEKzFi",
+                "price_37riDf",
+                "swatches_87VJC8"
+              ]
+            }
+          },
+          "block_order": [
+            "product_card_gallery_PhczVC",
+            "group_McqFAT"
+          ]
+        }
+      },
+      "block_order": [
+        "group_NrnTgK"
+      ],
+      "name": "t:names.products_grid",
+      "settings": {
+        "collection": "all",
+        "layout_type": "grid",
+        "carousel_on_mobile": true,
+        "max_products": 8,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "60cqw",
+        "columns_gap": 16,
+        "rows_gap": 28,
+        "icons_style": "arrow",
+        "icons_shape": "none",
+        "section_width": "page-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 20,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 32,
+        "padding-block-end": 32
+      }
+    },
+    "banner_2": {
+      "type": "el-banner",
+      "blocks": {
+        "banner_1": {
+          "type": "banner",
+          "settings": {
+            "image_alt": "",
+            "eyebrow": "Sélection",
+            "title": "Idée cadeau",
+            "text": "Des produits premium à offrir.",
+            "button_label": "Voir la sélection",
+            "link": "",
+            "scrim_opacity": 55,
+            "color_bg": "#00554c",
+            "color_text": "#ffffff",
+            "color_button_bg": "#ffffff",
+            "color_button_text": "#090a11"
+          }
+        },
+        "banner_2": {
+          "type": "banner",
+          "settings": {
+            "image_alt": "",
+            "eyebrow": "Conseils",
+            "title": "Bien choisir",
+            "text": "Nos guides pour trouver le bon produit.",
+            "button_label": "Lire nos guides",
+            "link": "",
+            "scrim_opacity": 55,
+            "color_bg": "#3a3e5e",
+            "color_text": "#ffffff",
+            "color_button_bg": "#ffffff",
+            "color_button_text": "#090a11"
+          }
+        }
+      },
+      "block_order": [
+        "banner_1",
+        "banner_2"
+      ],
+      "settings": {
+        "height_desktop": 420,
+        "height_mobile": 400,
+        "radius": 14,
+        "color_bg": "#ffffff",
+        "padding_top": 16,
+        "padding_bottom": 16
+      }
+    },
+    "reviews": {
       "type": "_blocks",
       "blocks": {
         "judge_me_reviews_cards_carousel_X9i7Dj": {
@@ -459,132 +875,16 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
-    },
-    "section_x8mrnx": {
-      "type": "section",
-      "blocks": {
-        "text_eFMntb": {
-          "type": "text",
-          "settings": {
-            "text": "<p>Le monde a du son. Gardez-le.</p>",
-            "width": "100%",
-            "max_width": "narrow",
-            "alignment": "center",
-            "type_preset": "h2",
-            "font": "var(--font-body--family)",
-            "font_size": "1rem",
-            "line_height": "normal",
-            "letter_spacing": "normal",
-            "case": "none",
-            "wrap": "pretty",
-            "color": "",
-            "background": false,
-            "background_color": "#00000026",
-            "corner_radius": 0,
-            "padding-block-start": 0,
-            "padding-block-end": 0,
-            "padding-inline-start": 0,
-            "padding-inline-end": 0
-          },
-          "blocks": {}
-        },
-        "button_TmU98M": {
-          "type": "button",
-          "settings": {
-            "label": "Découvrir",
-            "link": "shopify://products/shokz-openrun-pro-2-noir",
-            "open_in_new_tab": false,
-            "style_class": "button",
-            "width": "fit-content",
-            "custom_width": 100,
-            "width_mobile": "fit-content",
-            "custom_width_mobile": 100
-          },
-          "blocks": {}
-        }
-      },
-      "block_order": [
-        "text_eFMntb",
-        "button_TmU98M"
-      ],
-      "name": "t:names.pull_quote",
-      "settings": {
-        "content_direction": "column",
-        "vertical_on_mobile": true,
-        "horizontal_alignment": "center",
-        "vertical_alignment": "center",
-        "align_baseline": false,
-        "horizontal_alignment_flex_direction_column": "center",
-        "vertical_alignment_flex_direction_column": "center",
-        "gap": 74,
-        "section_width": "page-width",
-        "section_height": "medium",
-        "section_height_custom": 50,
-        "color_scheme": "scheme-4",
-        "background_media": "image",
-        "video_position": "cover",
-        "background_image": "shopify://shop_images/ChatGPT_Image_Aug_8_2026_11_10_08_PM.png",
-        "background_image_position": "cover",
-        "border": "none",
-        "border_width": 1,
-        "border_opacity": 100,
-        "border_radius": 0,
-        "toggle_overlay": false,
-        "overlay_color": "#00000026",
-        "overlay_style": "solid",
-        "gradient_direction": "to top",
-        "padding-block-start": 0,
-        "padding-block-end": 0
-      }
-    },
-    "hero_3_MLwCj6": {
-      "type": "hero-3",
-      "name": "Hero Shokz — bureau",
-      "settings": {
-        "heading_tag": "h2",
-        "heading": "Libérez vos oreilles.\nBoostez *votre* journée.",
-        "subheading": "La technologie Shokz s’adapte à votre rythme,\ndu bureau à vos entraînements.",
-        "cta_label": "",
-        "cta_url": "",
-        "product_1": "shokz-openrun-noir",
-        "product_1_image": "shopify://shop_images/shokz-openrun-noir-detoure.png",
-        "product_1_image_alt": "Casque à conduction osseuse Shokz OpenRun noir",
-        "product_1_label": "OpenRun",
-        "product_1_tagline": "Étanche IP67, pensé pour courir",
-        "product_2": "shokz-openfit-air-noir",
-        "product_2_image": "shopify://shop_images/White_Shokz_Ear-Hook_Earbuds_Pair.png",
-        "product_2_image_alt": "Écouteurs ouverts à clip Shokz OpenDots ONE noirs et leur boîtier de charge",
-        "product_2_label": "OpenFit Air",
-        "product_2_tagline": "Le clip léger, rien dans l’oreille",
-        "image_desktop": "shopify://shop_images/fc3f1aea-8c97-411e-9e45-8dc33a183068.png",
-        "image_mobile": "shopify://shop_images/ChatGPT_Image_Aug_12_2026_09_14_15_PM.png",
-        "image_alt": "Homme au bureau portant un casque à conduction osseuse Shokz devant son ordinateur",
-        "focal_desktop": "center center",
-        "focal_mobile": "center center",
-        "feature_1_title": "Restez connecté",
-        "feature_1_text": "à votre environnement",
-        "feature_2_title": "Confort toute la journée",
-        "feature_2_text": "sans bouchons",
-        "feature_3_title": "Résistant à la sueur",
-        "feature_3_text": "et à l’eau",
-        "min_height_desktop": 320,
-        "min_height_mobile": 420,
-        "color_content_bg": "#f0eeea",
-        "color_content_text": "#12161a",
-        "color_accent": "#f4610f",
-        "color_features_text": "#12161a",
-        "color_features_text_mobile": "#ffffff",
-        "color_features_panel": "#000000",
-        "features_panel_opacity": 55
-      }
     }
   },
   "order": [
-    "hero_1_PmybJK",
-    "product_list_themegen",
-    "hero_2_LNtRLF",
-    "17877662112fe23663",
-    "section_x8mrnx",
-    "hero_3_MLwCj6"
+    "hero",
+    "categories",
+    "best_sellers",
+    "banner_1",
+    "brands",
+    "new_arrivals",
+    "banner_2",
+    "reviews"
   ]
 }

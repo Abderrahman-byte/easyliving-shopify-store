@@ -1,0 +1,430 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Section : el-collection-header (Easy Living — boutique multi-marques)
+  ---------------------------------------------------------------------------
+  En-tête des pages catégorie et marque. Tout vient de la collection :
+    - Titre (h1) et description courte : collection
+    - Photo bannière (style « marque ») : image de la collection
+    - Logo   : champ méta  custom.brand_logo
+    - Puces de navigation rapide : champ méta  custom.quick_links
+        (liste de collections : sur une marque = ses catégories,
+         sur une catégorie = ses marques)
+
+  Ajoute le fil d'Ariane visible + le balisage BreadcrumbList (SEO).
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign c = collection
+  assign is_brand = false
+  if s.style == 'brand'
+    assign is_brand = true
+  endif
+
+  assign logo = c.metafields.custom.brand_logo.value
+  assign tagline = c.metafields.custom.brand_tagline.value
+  assign quick_links = c.metafields.custom.quick_links.value
+  assign photo = c.image
+
+  assign parent_label = s.parent_label
+  assign parent_url = s.parent_url | default: routes.collections_url
+-%}
+
+<style>
+  #el-ch-{{ uid }} {
+    --elch-text: {{ s.color_text }};
+    --elch-chip: {{ s.color_chip }};
+    background: {{ s.color_bg }};
+    color: var(--elch-text);
+  }
+
+  #el-ch-{{ uid }} .elch__in {
+    max-width: var(--page-content-width, 90rem);
+    margin-inline: auto;
+    padding: clamp(1rem, 2.5vw, 1.75rem) var(--page-margin, 16px) clamp(1rem, 2.5vw, 1.5rem);
+  }
+
+  /* ---- Fil d'Ariane ---- */
+  #el-ch-{{ uid }} .elch__crumbs ol {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+    margin: 0 0 clamp(0.75rem, 2vw, 1.25rem);
+    padding: 0;
+    font-size: 0.82rem;
+    opacity: 0.7;
+  }
+
+  #el-ch-{{ uid }} .elch__crumbs li + li::before { content: '/'; margin-inline-end: 0.35rem; }
+  #el-ch-{{ uid }} .elch__crumbs a { color: inherit; text-decoration: none; }
+  #el-ch-{{ uid }} .elch__crumbs a:hover { text-decoration: underline; }
+
+  /* ---- Bannière marque ---- */
+  #el-ch-{{ uid }} .elch__hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: flex;
+    align-items: flex-end;
+    min-height: {{ s.hero_height_desktop }}px;
+    border-radius: {{ s.radius }}px;
+    background: var(--elch-chip);
+    color: #ffffff;
+    margin-block-end: clamp(1rem, 2.5vw, 1.75rem);
+  }
+
+  #el-ch-{{ uid }} .elch__hero-img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  #el-ch-{{ uid }} .elch__hero::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(9, 10, 17, 0.7) 0%, rgba(9, 10, 17, 0.15) 55%, rgba(9, 10, 17, 0) 80%);
+  }
+
+  #el-ch-{{ uid }} .elch__hero:not(.elch__hero--photo) { color: var(--elch-text); min-height: 0; }
+  #el-ch-{{ uid }} .elch__hero:not(.elch__hero--photo)::before { display: none; }
+
+  #el-ch-{{ uid }} .elch__hero-body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.6rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  #el-ch-{{ uid }} .elch__logo {
+    display: block;
+    width: auto;
+    height: auto;
+    max-width: 200px;
+    max-height: 56px;
+    object-fit: contain;
+  }
+
+  #el-ch-{{ uid }} .elch__hero--photo .elch__logo { filter: brightness(0) invert(1); }
+
+  #el-ch-{{ uid }} .elch__tagline {
+    margin: 0;
+    font-size: clamp(1rem, 1.4vw, 1.2rem);
+    line-height: 1.4;
+    opacity: 0.92;
+  }
+
+  /* ---- Titre + description ---- */
+  #el-ch-{{ uid }} .elch__title {
+    margin: 0;
+    font-family: var(--font-heading--family, inherit);
+    font-weight: 700;
+    font-size: clamp(1.6rem, 3.4vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    color: inherit;
+  }
+
+  /* Sur une marque avec logo, le h1 reste présent pour le SEO mais en plus discret. */
+  #el-ch-{{ uid }} .elch__title--sub { font-size: clamp(1.25rem, 2.2vw, 1.75rem); }
+
+  #el-ch-{{ uid }} .elch__desc {
+    margin-block-start: 0.6rem;
+    max-width: 52rem;
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0.85;
+  }
+
+  #el-ch-{{ uid }} .elch__desc > :first-child { margin-block-start: 0; }
+  #el-ch-{{ uid }} .elch__desc > :last-child { margin-block-end: 0; }
+
+  #el-ch-{{ uid }} .elch__more {
+    display: none;
+    margin-block-start: 0.35rem;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    cursor: pointer;
+  }
+
+  /* ---- Puces de navigation rapide ---- */
+  #el-ch-{{ uid }} .elch__chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin: clamp(1rem, 2vw, 1.5rem) 0 0;
+    padding: 0;
+  }
+
+  #el-ch-{{ uid }} .elch__chip {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0.45rem 1.05rem;
+    border-radius: 999px;
+    background: var(--elch-chip);
+    color: inherit;
+    font-size: 0.9rem;
+    font-weight: 600;
+    white-space: nowrap;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+  }
+
+  #el-ch-{{ uid }} .elch__chip:hover,
+  #el-ch-{{ uid }} .elch__chip[aria-current='page'] {
+    background: var(--elch-text);
+    color: {{ s.color_bg }};
+  }
+
+  #el-ch-{{ uid }} a:focus-visible,
+  #el-ch-{{ uid }} button:focus-visible {
+    outline: 2px solid var(--elch-text);
+    outline-offset: 2px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #el-ch-{{ uid }} .elch__hero {
+      min-height: {{ s.hero_height_mobile }}px;
+      margin-inline: calc(var(--page-margin, 16px) * -1);
+      border-radius: 0;
+    }
+
+    /* Description : 3 lignes puis « Lire la suite » pour garder les produits visibles. */
+    #el-ch-{{ uid }} .elch__desc.is-clamped {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    #el-ch-{{ uid }} .elch__desc.is-clamped + .elch__more { display: inline-block; }
+
+    /* Puces : une seule rangée qui défile au doigt. */
+    #el-ch-{{ uid }} .elch__chips {
+      flex-wrap: nowrap;
+      overflow-x: auto;
+      margin-inline: calc(var(--page-margin, 16px) * -1);
+      padding-inline: var(--page-margin, 16px);
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+    }
+
+    #el-ch-{{ uid }} .elch__chips::-webkit-scrollbar { display: none; }
+  }
+</style>
+
+<section id="el-ch-{{ uid }}" class="el-collection-header">
+  <div class="elch__in">
+    {%- if s.show_breadcrumbs -%}
+      <nav class="elch__crumbs" aria-label="Fil d’Ariane">
+        <ol>
+          <li><a href="{{ routes.root_url }}">Accueil</a></li>
+          {%- if parent_label != blank -%}
+            <li><a href="{{ parent_url }}">{{ parent_label | escape }}</a></li>
+          {%- endif -%}
+          <li aria-current="page">{{ c.title | escape }}</li>
+        </ol>
+      </nav>
+    {%- endif -%}
+
+    {%- if is_brand -%}
+      <div class="elch__hero{% if photo != blank %} elch__hero--photo{% endif %}">
+        {%- if photo != blank -%}
+          <img
+            class="elch__hero-img"
+            src="{{ photo | image_url: width: 1600 }}"
+            srcset="
+              {{ photo | image_url: width: 750 }} 750w,
+              {{ photo | image_url: width: 1200 }} 1200w,
+              {{ photo | image_url: width: 1600 }} 1600w,
+              {{ photo | image_url: width: 2400 }} 2400w
+            "
+            sizes="100vw"
+            width="{{ photo.width }}"
+            height="{{ photo.height }}"
+            alt=""
+            fetchpriority="high"
+            loading="eager"
+            decoding="async"
+          >
+        {%- endif -%}
+        <div class="elch__hero-body">
+          {%- if logo != blank -%}
+            <img
+              class="elch__logo"
+              src="{{ logo | image_url: width: 400 }}"
+              srcset="{{ logo | image_url: width: 400 }} 1x, {{ logo | image_url: width: 800 }} 2x"
+              width="{{ logo.width }}"
+              height="{{ logo.height }}"
+              alt="{{ c.title | escape }}"
+            >
+          {%- endif -%}
+          {%- if tagline != blank -%}
+            <p class="elch__tagline">{{ tagline | escape }}</p>
+          {%- endif -%}
+        </div>
+      </div>
+    {%- endif -%}
+
+    <h1 class="elch__title{% if is_brand and logo != blank %} elch__title--sub{% endif %}">
+      {{- s.title_prefix | escape }}{% if s.title_prefix != blank %} {% endif %}{{ c.title | escape -}}
+    </h1>
+
+    {%- if c.description != blank -%}
+      <div class="elch__desc is-clamped" id="el-ch-desc-{{ uid }}">{{ c.description }}</div>
+      <button
+        type="button"
+        class="elch__more"
+        aria-expanded="false"
+        aria-controls="el-ch-desc-{{ uid }}"
+        onclick="var d=document.getElementById('el-ch-desc-{{ uid }}');d.classList.remove('is-clamped');this.setAttribute('aria-expanded','true');this.hidden=true;"
+      >
+        Lire la suite
+      </button>
+      <script>
+        (function () {
+          var d = document.getElementById('el-ch-desc-{{ uid }}');
+          if (d && d.scrollHeight <= d.clientHeight + 1) d.classList.remove('is-clamped');
+        })();
+      </script>
+    {%- endif -%}
+
+    {%- if quick_links != blank and quick_links.size > 0 -%}
+      <ul class="elch__chips" aria-label="{{ s.chips_label | escape }}">
+        {%- for link_c in quick_links -%}
+          <li>
+            <a class="elch__chip" href="{{ link_c.url }}"{% if link_c.id == c.id %} aria-current="page"{% endif %}>
+              {{- link_c.title | escape -}}
+            </a>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+      {
+        "@type": "ListItem",
+        "position": 1,
+        "name": "Accueil",
+        "item": {{ request.origin | append: routes.root_url | json }}
+      },
+      {%- if parent_label != blank -%}
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": {{ parent_label | json }},
+          "item": {{ request.origin | append: parent_url | json }}
+        },
+      {%- endif -%}
+      {
+        "@type": "ListItem",
+        "position": {% if parent_label != blank %}3{% else %}2{% endif %},
+        "name": {{ c.title | json }},
+        "item": {{ request.origin | append: c.url | json }}
+      }
+    ]
+  }
+</script>
+
+{% schema %}
+{
+  "name": "EL — En-tête de collection",
+  "tag": "section",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Tout vient de la collection : titre, description, image. Champs méta : custom.brand_logo, custom.brand_tagline, custom.quick_links."
+    },
+    {
+      "type": "select",
+      "id": "style",
+      "label": "Style",
+      "options": [
+        { "value": "category", "label": "Catégorie (titre simple)" },
+        { "value": "brand", "label": "Marque (bannière photo + logo)" }
+      ],
+      "default": "category"
+    },
+    {
+      "type": "text",
+      "id": "title_prefix",
+      "label": "Préfixe du titre (optionnel)",
+      "info": "Ex. « Casques » donne « Casques Shokz » dans le h1."
+    },
+    { "type": "checkbox", "id": "show_breadcrumbs", "label": "Afficher le fil d’Ariane", "default": true },
+    {
+      "type": "text",
+      "id": "parent_label",
+      "label": "Fil d’Ariane — niveau parent",
+      "info": "Ex. « Marques » ou « Catégories ». Vide = pas de niveau intermédiaire."
+    },
+    { "type": "url", "id": "parent_url", "label": "Fil d’Ariane — lien du niveau parent" },
+    {
+      "type": "text",
+      "id": "chips_label",
+      "label": "Libellé (accessibilité) des puces",
+      "default": "Navigation rapide"
+    },
+    { "type": "header", "content": "Bannière (style marque)" },
+    {
+      "type": "range",
+      "id": "hero_height_desktop",
+      "label": "Hauteur — bureau",
+      "min": 200,
+      "max": 520,
+      "step": 20,
+      "unit": "px",
+      "default": 340
+    },
+    {
+      "type": "range",
+      "id": "hero_height_mobile",
+      "label": "Hauteur — mobile",
+      "min": 180,
+      "max": 420,
+      "step": 20,
+      "unit": "px",
+      "default": 240
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Arrondi",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    { "type": "header", "content": "Couleurs" },
+    { "type": "color", "id": "color_bg", "label": "Fond", "default": "#ffffff" },
+    { "type": "color", "id": "color_text", "label": "Texte", "default": "#090a11" },
+    { "type": "color", "id": "color_chip", "label": "Fond des puces", "default": "#f3f1ec" }
+  ],
+  "presets": [{ "name": "EL — En-tête de collection" }]
+}
+{% endschema %}

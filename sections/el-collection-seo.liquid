@@ -1,0 +1,169 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Section : el-collection-seo (Easy Living — boutique multi-marques)
+  ---------------------------------------------------------------------------
+  Contenu SEO / GEO en bas des pages catégorie et marque, propre à chaque
+  collection et saisi dans l'admin (aucun code) :
+    - Texte long : champ méta  custom.seo_content  (texte enrichi)
+    - FAQ        : champ méta  custom.faq  (liste de métaobjets « FAQ »
+                   avec les champs  question  et  answer)
+
+  La FAQ produit le balisage FAQPage : réponses courtes et factuelles,
+  ce sont elles que Google et les assistants IA citent.
+  Rien ne s'affiche si les deux champs sont vides.
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign c = collection
+  assign seo_content = c.metafields.custom.seo_content
+  assign faqs = c.metafields.custom.faq.value
+-%}
+
+{%- if seo_content != blank or faqs.size > 0 -%}
+  <style>
+    #el-cs-{{ uid }} {
+      background: {{ s.color_bg }};
+      color: {{ s.color_text }};
+      padding-block: clamp(2rem, 5vw, 4rem);
+    }
+
+    #el-cs-{{ uid }} .elcs__in {
+      max-width: 52rem;
+      margin-inline: auto;
+      padding-inline: var(--page-margin, 16px);
+    }
+
+    #el-cs-{{ uid }} .elcs__content {
+      font-size: 1rem;
+      line-height: 1.7;
+    }
+
+    #el-cs-{{ uid }} .elcs__content h2,
+    #el-cs-{{ uid }} .elcs__content h3 {
+      font-family: var(--font-heading--family, inherit);
+      font-weight: 700;
+      letter-spacing: -0.015em;
+      line-height: 1.2;
+      color: inherit;
+    }
+
+    #el-cs-{{ uid }} .elcs__content h2 { font-size: clamp(1.3rem, 2.2vw, 1.75rem); }
+    #el-cs-{{ uid }} .elcs__content h3 { font-size: clamp(1.1rem, 1.6vw, 1.3rem); }
+    #el-cs-{{ uid }} .elcs__content a { color: inherit; text-underline-offset: 3px; }
+
+    #el-cs-{{ uid }} .elcs__faq-title {
+      margin: clamp(2rem, 4vw, 3rem) 0 1rem;
+      font-family: var(--font-heading--family, inherit);
+      font-weight: 700;
+      font-size: clamp(1.3rem, 2.2vw, 1.75rem);
+      letter-spacing: -0.015em;
+      color: inherit;
+    }
+
+    #el-cs-{{ uid }} .elcs__content:empty + .elcs__faq-title,
+    #el-cs-{{ uid }} .elcs__faq-title:first-child { margin-block-start: 0; }
+
+    #el-cs-{{ uid }} details {
+      border-bottom: 1px solid rgba(9, 10, 17, 0.12);
+    }
+
+    #el-cs-{{ uid }} summary {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 56px;
+      padding-block: 0.9rem;
+      font-weight: 600;
+      font-size: 1rem;
+      line-height: 1.4;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    #el-cs-{{ uid }} summary::-webkit-details-marker { display: none; }
+
+    #el-cs-{{ uid }} summary::after {
+      content: '+';
+      flex: none;
+      font-size: 1.4rem;
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    #el-cs-{{ uid }} details[open] summary::after { content: '−'; }
+
+    #el-cs-{{ uid }} summary:focus-visible {
+      outline: 2px solid currentColor;
+      outline-offset: 2px;
+    }
+
+    #el-cs-{{ uid }} .elcs__answer {
+      padding-block-end: 1rem;
+      line-height: 1.65;
+      opacity: 0.85;
+    }
+
+    #el-cs-{{ uid }} .elcs__answer p { margin: 0 0 0.6rem; }
+  </style>
+
+  <section id="el-cs-{{ uid }}" class="el-collection-seo">
+    <div class="elcs__in">
+      {%- if seo_content != blank -%}
+        <div class="elcs__content">{{ seo_content | metafield_tag }}</div>
+      {%- endif -%}
+
+      {%- if faqs.size > 0 -%}
+        <h2 class="elcs__faq-title">{{ s.faq_heading | escape }}</h2>
+        {%- for faq in faqs -%}
+          <details{% if forloop.first and s.open_first %} open{% endif %}>
+            <summary>{{ faq.question.value | escape }}</summary>
+            <div class="elcs__answer">{{ faq.answer.value | escape | newline_to_br }}</div>
+          </details>
+        {%- endfor -%}
+
+        <script type="application/ld+json">
+          {
+            "@context": "https://schema.org",
+            "@type": "FAQPage",
+            "mainEntity": [
+              {%- for faq in faqs -%}
+                {
+                  "@type": "Question",
+                  "name": {{ faq.question.value | json }},
+                  "acceptedAnswer": { "@type": "Answer", "text": {{ faq.answer.value | json }} }
+                }{% unless forloop.last %},{% endunless %}
+              {%- endfor -%}
+            ]
+          }
+        </script>
+      {%- endif -%}
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <div style="max-width:52rem;margin:2rem auto;padding:1.5rem;border:1px dashed currentColor;opacity:.6;text-align:center">
+    Contenu SEO : remplissez les champs méta « Contenu SEO » et « FAQ » de cette collection.
+  </div>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "EL — Contenu SEO collection",
+  "tag": "div",
+  "enabled_on": { "templates": ["collection"] },
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "Le contenu vient de la collection : champs méta custom.seo_content (texte enrichi) et custom.faq (liste de métaobjets FAQ)."
+    },
+    { "type": "text", "id": "faq_heading", "label": "Titre de la FAQ", "default": "Questions fréquentes" },
+    { "type": "checkbox", "id": "open_first", "label": "Ouvrir la première question", "default": false },
+    { "type": "color", "id": "color_bg", "label": "Fond", "default": "#f7f6f2" },
+    { "type": "color", "id": "color_text", "label": "Texte", "default": "#090a11" }
+  ],
+  "presets": [{ "name": "EL — Contenu SEO collection" }]
+}
+{% endschema %}

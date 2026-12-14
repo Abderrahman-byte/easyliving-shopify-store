@@ -1,0 +1,309 @@
+{%- comment -%}
+  ---------------------------------------------------------------------------
+  Section : el-banner (Easy Living — boutique multi-marques)
+  ---------------------------------------------------------------------------
+  Bannière promotionnelle à placer entre deux collections.
+  1 bannière = pleine largeur ; 2 bannières = côte à côte sur bureau,
+  empilées sur mobile. Chaque bannière est entièrement cliquable.
+
+  Photo SANS texte incrusté : le texte est en HTML (indexable).
+  Prévoir une photo mobile au format portrait pour un bon rendu.
+  ---------------------------------------------------------------------------
+{%- endcomment -%}
+
+{%- liquid
+  assign s = section.settings
+  assign uid = section.id
+  assign count = section.blocks.size
+-%}
+
+<style>
+  #el-banner-{{ uid }} {
+    background: {{ s.color_bg }};
+    padding-block: {{ s.padding_top }}px {{ s.padding_bottom }}px;
+  }
+
+  #el-banner-{{ uid }} .elbn__in {
+    max-width: var(--page-content-width, 90rem);
+    margin-inline: auto;
+    padding-inline: var(--page-margin, 16px);
+    display: grid;
+    grid-template-columns: repeat({{ count | at_least: 1 | at_most: 2 }}, minmax(0, 1fr));
+    gap: clamp(0.75rem, 1.5vw, 1.25rem);
+  }
+
+  #el-banner-{{ uid }} .elbn__card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    overflow: hidden;
+    min-height: {{ s.height_desktop }}px;
+    border-radius: {{ s.radius }}px;
+    text-decoration: none;
+  }
+
+  #el-banner-{{ uid }} .elbn__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+  }
+
+  #el-banner-{{ uid }} a.elbn__card:hover .elbn__img { transform: scale(1.03); }
+
+  #el-banner-{{ uid }} .elbn__card::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to top, rgba(9, 10, 17, var(--elbn-scrim)) 0%, rgba(9, 10, 17, 0) 65%);
+  }
+
+  #el-banner-{{ uid }} .elbn__body {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.5rem;
+    max-width: 32rem;
+    padding: clamp(1.25rem, 3vw, 2.5rem);
+  }
+
+  #el-banner-{{ uid }} .elbn__eyebrow {
+    margin: 0;
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    opacity: 0.9;
+  }
+
+  #el-banner-{{ uid }} .elbn__title {
+    margin: 0;
+    font-family: var(--font-heading--family, inherit);
+    font-weight: 700;
+    font-size: clamp(1.4rem, 2.6vw, 2.25rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    color: inherit;
+  }
+
+  #el-banner-{{ uid }} .elbn__text {
+    margin: 0;
+    font-size: clamp(0.92rem, 1.1vw, 1.05rem);
+    line-height: 1.5;
+    opacity: 0.9;
+  }
+
+  #el-banner-{{ uid }} .elbn__btn {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    margin-block-start: 0.5rem;
+    padding: 0.7rem 1.5rem;
+    border-radius: 999px;
+    font-size: 0.92rem;
+    font-weight: 600;
+  }
+
+  #el-banner-{{ uid }} .elbn__card:focus-visible {
+    outline: 2px solid #090a11;
+    outline-offset: 3px;
+  }
+
+  @media screen and (max-width: 749px) {
+    #el-banner-{{ uid }} .elbn__in { grid-template-columns: minmax(0, 1fr); }
+    #el-banner-{{ uid }} .elbn__card { min-height: {{ s.height_mobile }}px; }
+    #el-banner-{{ uid }} .elbn__btn { width: 100%; justify-content: center; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #el-banner-{{ uid }} .elbn__img { transition: none; }
+    #el-banner-{{ uid }} a.elbn__card:hover .elbn__img { transform: none; }
+  }
+</style>
+
+<section id="el-banner-{{ uid }}" class="el-banner">
+  <div class="elbn__in">
+    {%- for block in section.blocks -%}
+      {%- liquid
+        assign b = block.settings
+        assign img_d = b.image_desktop
+        assign img_m = b.image_mobile | default: img_d
+        assign scrim = b.scrim_opacity | divided_by: 100.0
+        if b.link != blank
+          assign tag = 'a'
+        else
+          assign tag = 'div'
+        endif
+      -%}
+      <{{ tag }}
+        class="elbn__card"
+        {% if b.link != blank %}href="{{ b.link }}"{% endif %}
+        style="--elbn-scrim: {{ scrim }}; background: {{ b.color_bg }}; color: {{ b.color_text }};"
+        {{ block.shopify_attributes }}
+      >
+        {%- if img_d != blank -%}
+          <picture>
+            <source
+              media="(max-width: 749px)"
+              srcset="
+                {{ img_m | image_url: width: 600 }} 600w,
+                {{ img_m | image_url: width: 900 }} 900w,
+                {{ img_m | image_url: width: 1200 }} 1200w
+              "
+              sizes="100vw"
+            >
+            <img
+              class="elbn__img"
+              src="{{ img_d | image_url: width: 1400 }}"
+              srcset="
+                {{ img_d | image_url: width: 800 }} 800w,
+                {{ img_d | image_url: width: 1400 }} 1400w,
+                {{ img_d | image_url: width: 2000 }} 2000w
+              "
+              sizes="(max-width: 749px) 100vw, {% if count > 1 %}50vw{% else %}100vw{% endif %}"
+              width="{{ img_d.width }}"
+              height="{{ img_d.height }}"
+              alt="{{ b.image_alt | escape }}"
+              loading="lazy"
+              decoding="async"
+            >
+          </picture>
+        {%- endif -%}
+
+        <div class="elbn__body">
+          {%- if b.eyebrow != blank -%}
+            <p class="elbn__eyebrow">{{ b.eyebrow | escape }}</p>
+          {%- endif -%}
+          {%- if b.title != blank -%}
+            <h2 class="elbn__title">{{ b.title | escape | newline_to_br }}</h2>
+          {%- endif -%}
+          {%- if b.text != blank -%}
+            <p class="elbn__text">{{ b.text | escape }}</p>
+          {%- endif -%}
+          {%- if b.button_label != blank and b.link != blank -%}
+            <span class="elbn__btn" style="background: {{ b.color_button_bg }}; color: {{ b.color_button_text }};">
+              {{- b.button_label | escape -}}
+            </span>
+          {%- endif -%}
+        </div>
+      </{{ tag }}>
+    {%- endfor -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "EL — Bannière promo",
+  "tag": "section",
+  "max_blocks": 2,
+  "settings": [
+    {
+      "type": "paragraph",
+      "content": "1 bannière = pleine largeur ; 2 bannières = côte à côte (empilées sur mobile). Photos SANS texte incrusté."
+    },
+    {
+      "type": "range",
+      "id": "height_desktop",
+      "label": "Hauteur — bureau",
+      "min": 280,
+      "max": 640,
+      "step": 20,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "range",
+      "id": "height_mobile",
+      "label": "Hauteur — mobile",
+      "min": 280,
+      "max": 600,
+      "step": 20,
+      "unit": "px",
+      "default": 420
+    },
+    {
+      "type": "range",
+      "id": "radius",
+      "label": "Arrondi",
+      "min": 0,
+      "max": 24,
+      "step": 2,
+      "unit": "px",
+      "default": 14
+    },
+    { "type": "color", "id": "color_bg", "label": "Fond de la section", "default": "#ffffff" },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Marge haute",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Marge basse",
+      "min": 0,
+      "max": 80,
+      "step": 4,
+      "unit": "px",
+      "default": 16
+    }
+  ],
+  "blocks": [
+    {
+      "type": "banner",
+      "name": "Bannière",
+      "settings": [
+        { "type": "image_picker", "id": "image_desktop", "label": "Image — bureau" },
+        {
+          "type": "image_picker",
+          "id": "image_mobile",
+          "label": "Image — mobile (portrait)",
+          "info": "Laisser vide pour réutiliser l’image bureau."
+        },
+        { "type": "text", "id": "image_alt", "label": "Texte alternatif de l’image" },
+        { "type": "text", "id": "eyebrow", "label": "Sur-titre", "default": "Nouveauté" },
+        { "type": "textarea", "id": "title", "label": "Titre", "default": "Votre message en une ligne" },
+        { "type": "text", "id": "text", "label": "Texte" },
+        { "type": "text", "id": "button_label", "label": "Bouton — libellé", "default": "Découvrir" },
+        {
+          "type": "url",
+          "id": "link",
+          "label": "Lien",
+          "info": "Toute la bannière devient cliquable."
+        },
+        {
+          "type": "range",
+          "id": "scrim_opacity",
+          "label": "Assombrissement de la photo",
+          "min": 0,
+          "max": 90,
+          "step": 5,
+          "unit": "%",
+          "default": 55
+        },
+        { "type": "color", "id": "color_bg", "label": "Fond (sans image)", "default": "#00554c" },
+        { "type": "color", "id": "color_text", "label": "Texte", "default": "#ffffff" },
+        { "type": "color", "id": "color_button_bg", "label": "Bouton — fond", "default": "#ffffff" },
+        { "type": "color", "id": "color_button_text", "label": "Bouton — texte", "default": "#090a11" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "EL — Bannière promo",
+      "blocks": [{ "type": "banner" }]
+    }
+  ]
+}
+{% endschema %}
